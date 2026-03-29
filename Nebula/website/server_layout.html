@@ -1,0 +1,675 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Nebula — Discord Server Layout</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --blue:   #5B6CF0;
+    --blue2:  #4A5ADE;
+    --dark:   #1E1F2E;
+    --bg:     #0D0E1A;
+    --bg2:    #13141F;
+    --panel:  #1A1B2A;
+    --panel2: #1F2033;
+    --mid:    #2A2B3D;
+    --border: #2E2F45;
+    --green:  #43E97B;
+    --gold:   #FFD166;
+    --red:    #F05B5B;
+    --purple: #A78BFA;
+    --light:  #C8CAED;
+    --muted:  #6B7280;
+    --white:  #ffffff;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    background: var(--bg);
+    color: var(--light);
+    font-family: 'Outfit', sans-serif;
+    min-height: 100vh;
+    padding: 40px 32px;
+  }
+
+  /* ── Page header ── */
+  .page-header {
+    text-align: center;
+    margin-bottom: 48px;
+  }
+  .page-header h1 {
+    font-size: 13px;
+    font-family: 'DM Mono', monospace;
+    letter-spacing: 0.2em;
+    color: var(--blue);
+    text-transform: uppercase;
+    margin-bottom: 10px;
+  }
+  .page-header h2 {
+    font-size: 32px;
+    font-weight: 700;
+    color: var(--white);
+    letter-spacing: -0.02em;
+  }
+  .page-header p {
+    font-size: 14px;
+    color: var(--muted);
+    margin-top: 8px;
+  }
+
+  /* ── Main layout ── */
+  .discord-mock {
+    max-width: 1100px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 240px 1fr;
+    gap: 0;
+    border-radius: 16px;
+    overflow: hidden;
+    border: 1px solid var(--border);
+    box-shadow: 0 32px 80px rgba(0,0,0,0.6);
+  }
+
+  /* ── Sidebar ── */
+  .sidebar {
+    background: var(--panel);
+    display: flex;
+    flex-direction: column;
+    min-height: 700px;
+  }
+
+  .server-header {
+    padding: 16px 14px;
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    cursor: pointer;
+    transition: background 0.15s;
+  }
+  .server-header:hover { background: var(--panel2); }
+  .server-icon {
+    width: 36px; height: 36px;
+    border-radius: 10px;
+    background: linear-gradient(135deg, var(--blue), var(--purple));
+    display: flex; align-items: center; justify-content: center;
+    font-size: 16px; font-weight: 800; color: white;
+    flex-shrink: 0;
+    font-family: 'DM Mono', monospace;
+  }
+  .server-name {
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--white);
+    letter-spacing: -0.01em;
+  }
+  .chevron { margin-left: auto; color: var(--muted); font-size: 12px; }
+
+  .channels-list {
+    flex: 1;
+    overflow-y: auto;
+    padding: 8px 0 16px;
+    scrollbar-width: thin;
+    scrollbar-color: var(--border) transparent;
+  }
+
+  .category {
+    margin-bottom: 2px;
+  }
+
+  .category-label {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    padding: 14px 14px 4px;
+    font-size: 10.5px;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--muted);
+    cursor: pointer;
+    user-select: none;
+  }
+  .category-label:hover { color: var(--light); }
+  .category-label .tri { font-size: 8px; transition: transform 0.15s; }
+
+  .channel {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 5px 10px 5px 14px;
+    margin: 1px 6px;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: background 0.12s;
+    position: relative;
+  }
+  .channel:hover { background: var(--mid); }
+  .channel.active {
+    background: var(--mid);
+  }
+  .channel.active .ch-name { color: var(--white); }
+  .channel-icon {
+    font-size: 14px;
+    color: var(--muted);
+    width: 18px;
+    text-align: center;
+    flex-shrink: 0;
+  }
+  .channel.active .channel-icon { color: var(--light); }
+  .ch-name {
+    font-size: 13px;
+    color: #8B8DA8;
+    font-weight: 400;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .ch-badge {
+    margin-left: auto;
+    font-size: 10px;
+    font-family: 'DM Mono', monospace;
+    background: var(--blue);
+    color: white;
+    padding: 1px 6px;
+    border-radius: 20px;
+    flex-shrink: 0;
+  }
+  .ch-badge.green { background: var(--green); color: #0a0a0a; }
+  .ch-badge.gold  { background: var(--gold);  color: #0a0a0a; }
+  .ch-badge.muted { background: var(--mid); color: var(--muted); }
+
+  /* ── Main content panel ── */
+  .main {
+    background: var(--bg2);
+    display: flex;
+    flex-direction: column;
+  }
+
+  .main-header {
+    padding: 14px 20px;
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    background: var(--panel2);
+  }
+  .main-header .channel-icon { font-size: 16px; color: var(--muted); }
+  .main-header .ch-title { font-size: 15px; font-weight: 600; color: var(--white); }
+  .main-header .ch-desc  { font-size: 12px; color: var(--muted); margin-left: 8px; }
+
+  /* ── Channel overview grid ── */
+  .overview {
+    padding: 28px 24px;
+    flex: 1;
+  }
+  .overview-title {
+    font-size: 11px;
+    font-family: 'DM Mono', monospace;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--blue);
+    margin-bottom: 20px;
+  }
+
+  .cat-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+  }
+
+  .cat-card {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 14px 16px;
+    transition: border-color 0.2s, transform 0.2s;
+  }
+  .cat-card:hover {
+    border-color: var(--blue);
+    transform: translateY(-1px);
+  }
+
+  .cat-card-header {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 10px;
+  }
+  .cat-dot {
+    width: 8px; height: 8px;
+    border-radius: 50%;
+    flex-shrink: 0;
+  }
+  .cat-card-name {
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.07em;
+    text-transform: uppercase;
+    color: var(--light);
+  }
+  .cat-channels {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+  .cat-ch {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 12px;
+    color: #7A7C99;
+    padding: 3px 0;
+  }
+  .cat-ch-icon { font-size: 11px; color: var(--muted); width: 14px; }
+  .cat-ch-purpose {
+    font-size: 10px;
+    color: var(--muted);
+    margin-left: auto;
+    font-family: 'DM Mono', monospace;
+  }
+
+  /* ── Legend ── */
+  .legend {
+    display: flex;
+    gap: 20px;
+    padding: 16px 24px;
+    border-top: 1px solid var(--border);
+    background: var(--panel);
+    flex-wrap: wrap;
+  }
+  .legend-item {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 11px;
+    color: var(--muted);
+  }
+  .legend-icon { font-size: 13px; }
+
+  /* ── Notes panel ── */
+  .notes {
+    max-width: 1100px;
+    margin: 24px auto 0;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 12px;
+  }
+  .note-card {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 16px;
+  }
+  .note-card h4 {
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    margin-bottom: 8px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .note-card p {
+    font-size: 12px;
+    color: var(--muted);
+    line-height: 1.6;
+  }
+  .note-card ul {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+  .note-card ul li {
+    font-size: 12px;
+    color: var(--muted);
+    padding-left: 12px;
+    position: relative;
+    line-height: 1.5;
+  }
+  .note-card ul li::before {
+    content: '›';
+    position: absolute;
+    left: 0;
+    color: var(--blue);
+  }
+</style>
+</head>
+<body>
+
+<div class="page-header">
+  <h1>Server Layout Design</h1>
+  <h2>Nebula Discord Server</h2>
+  <p>Clean · Professional · Space-themed — recommended channel structure</p>
+</div>
+
+<div class="discord-mock">
+
+  <!-- SIDEBAR -->
+  <div class="sidebar">
+    <div class="server-header">
+      <div class="server-icon">N</div>
+      <span class="server-name">Nebula</span>
+      <span class="chevron">▾</span>
+    </div>
+
+    <div class="channels-list">
+
+      <!-- WELCOME -->
+      <div class="category">
+        <div class="category-label"><span class="tri">▾</span> Welcome</div>
+        <div class="channel active">
+          <span class="channel-icon">📡</span>
+          <span class="ch-name">start-here</span>
+        </div>
+        <div class="channel">
+          <span class="channel-icon">#</span>
+          <span class="ch-name">rules</span>
+        </div>
+        <div class="channel">
+          <span class="channel-icon">#</span>
+          <span class="ch-name">announcements</span>
+          <span class="ch-badge">NEW</span>
+        </div>
+        <div class="channel">
+          <span class="channel-icon">#</span>
+          <span class="ch-name">changelogs</span>
+        </div>
+      </div>
+
+      <!-- INFORMATION -->
+      <div class="category">
+        <div class="category-label"><span class="tri">▾</span> Information</div>
+        <div class="channel">
+          <span class="channel-icon">#</span>
+          <span class="ch-name">about-nebula</span>
+        </div>
+        <div class="channel">
+          <span class="channel-icon">#</span>
+          <span class="ch-name">commands</span>
+        </div>
+        <div class="channel">
+          <span class="channel-icon">#</span>
+          <span class="ch-name">premium</span>
+          <span class="ch-badge gold">PRO</span>
+        </div>
+        <div class="channel">
+          <span class="channel-icon">#</span>
+          <span class="ch-name">roadmap</span>
+        </div>
+      </div>
+
+      <!-- COMMUNITY -->
+      <div class="category">
+        <div class="category-label"><span class="tri">▾</span> Community</div>
+        <div class="channel">
+          <span class="channel-icon">#</span>
+          <span class="ch-name">general</span>
+        </div>
+        <div class="channel">
+          <span class="channel-icon">#</span>
+          <span class="ch-name">introductions</span>
+        </div>
+        <div class="channel">
+          <span class="channel-icon">#</span>
+          <span class="ch-name">server-showcase</span>
+        </div>
+        <div class="channel">
+          <span class="channel-icon">#</span>
+          <span class="ch-name">off-topic</span>
+        </div>
+        <div class="channel">
+          <span class="channel-icon">🔊</span>
+          <span class="ch-name">lounge</span>
+        </div>
+      </div>
+
+      <!-- SUPPORT -->
+      <div class="category">
+        <div class="category-label"><span class="tri">▾</span> Support</div>
+        <div class="channel">
+          <span class="channel-icon">#</span>
+          <span class="ch-name">open-a-ticket</span>
+          <span class="ch-badge green">↗</span>
+        </div>
+        <div class="channel">
+          <span class="channel-icon">#</span>
+          <span class="ch-name">faq</span>
+        </div>
+        <div class="channel">
+          <span class="channel-icon">#</span>
+          <span class="ch-name">known-issues</span>
+        </div>
+      </div>
+
+      <!-- FEEDBACK -->
+      <div class="category">
+        <div class="category-label"><span class="tri">▾</span> Feedback</div>
+        <div class="channel">
+          <span class="channel-icon">#</span>
+          <span class="ch-name">bug-reports</span>
+        </div>
+        <div class="channel">
+          <span class="channel-icon">#</span>
+          <span class="ch-name">suggestions</span>
+        </div>
+        <div class="channel">
+          <span class="channel-icon">#</span>
+          <span class="ch-name">feature-votes</span>
+        </div>
+      </div>
+
+      <!-- PARTNERS -->
+      <div class="category">
+        <div class="category-label"><span class="tri">▾</span> Partners</div>
+        <div class="channel">
+          <span class="channel-icon">#</span>
+          <span class="ch-name">partner-servers</span>
+        </div>
+        <div class="channel">
+          <span class="channel-icon">#</span>
+          <span class="ch-name">apply-to-partner</span>
+        </div>
+      </div>
+
+      <!-- STAFF (locked) -->
+      <div class="category">
+        <div class="category-label"><span class="tri">▾</span> Staff</div>
+        <div class="channel">
+          <span class="channel-icon">🔒</span>
+          <span class="ch-name">staff-general</span>
+          <span class="ch-badge muted">STAFF</span>
+        </div>
+        <div class="channel">
+          <span class="channel-icon">🔒</span>
+          <span class="ch-name">mod-log</span>
+          <span class="ch-badge muted">STAFF</span>
+        </div>
+        <div class="channel">
+          <span class="channel-icon">🔒</span>
+          <span class="ch-name">reports-inbox</span>
+          <span class="ch-badge muted">STAFF</span>
+        </div>
+        <div class="channel">
+          <span class="channel-icon">🔒</span>
+          <span class="ch-name">dev-updates</span>
+          <span class="ch-badge muted">STAFF</span>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- MAIN PANEL -->
+  <div class="main">
+    <div class="main-header">
+      <span class="channel-icon">📡</span>
+      <span class="ch-title">start-here</span>
+      <span class="ch-desc">Your first stop in the Nebula server</span>
+    </div>
+
+    <div class="overview">
+      <div class="overview-title">Channel Structure Overview</div>
+
+      <div class="cat-grid">
+
+        <!-- WELCOME -->
+        <div class="cat-card">
+          <div class="cat-card-header">
+            <div class="cat-dot" style="background:#5B6CF0"></div>
+            <span class="cat-card-name">Welcome</span>
+          </div>
+          <div class="cat-channels">
+            <div class="cat-ch"><span class="cat-ch-icon">📡</span> start-here <span class="cat-ch-purpose">overview</span></div>
+            <div class="cat-ch"><span class="cat-ch-icon">#</span> rules <span class="cat-ch-purpose">conduct</span></div>
+            <div class="cat-ch"><span class="cat-ch-icon">#</span> announcements <span class="cat-ch-purpose">news</span></div>
+            <div class="cat-ch"><span class="cat-ch-icon">#</span> changelogs <span class="cat-ch-purpose">updates</span></div>
+          </div>
+        </div>
+
+        <!-- INFORMATION -->
+        <div class="cat-card">
+          <div class="cat-card-header">
+            <div class="cat-dot" style="background:#A78BFA"></div>
+            <span class="cat-card-name">Information</span>
+          </div>
+          <div class="cat-channels">
+            <div class="cat-ch"><span class="cat-ch-icon">#</span> about-nebula <span class="cat-ch-purpose">product</span></div>
+            <div class="cat-ch"><span class="cat-ch-icon">#</span> commands <span class="cat-ch-purpose">reference</span></div>
+            <div class="cat-ch"><span class="cat-ch-icon">#</span> premium <span class="cat-ch-purpose">upsell</span></div>
+            <div class="cat-ch"><span class="cat-ch-icon">#</span> roadmap <span class="cat-ch-purpose">future</span></div>
+          </div>
+        </div>
+
+        <!-- COMMUNITY -->
+        <div class="cat-card">
+          <div class="cat-card-header">
+            <div class="cat-dot" style="background:#43E97B"></div>
+            <span class="cat-card-name">Community</span>
+          </div>
+          <div class="cat-channels">
+            <div class="cat-ch"><span class="cat-ch-icon">#</span> general <span class="cat-ch-purpose">chat</span></div>
+            <div class="cat-ch"><span class="cat-ch-icon">#</span> introductions <span class="cat-ch-purpose">hello</span></div>
+            <div class="cat-ch"><span class="cat-ch-icon">#</span> server-showcase <span class="cat-ch-purpose">promo</span></div>
+            <div class="cat-ch"><span class="cat-ch-icon">#</span> off-topic <span class="cat-ch-purpose">casual</span></div>
+            <div class="cat-ch"><span class="cat-ch-icon">🔊</span> lounge <span class="cat-ch-purpose">voice</span></div>
+          </div>
+        </div>
+
+        <!-- SUPPORT -->
+        <div class="cat-card">
+          <div class="cat-card-header">
+            <div class="cat-dot" style="background:#FFD166"></div>
+            <span class="cat-card-name">Support</span>
+          </div>
+          <div class="cat-channels">
+            <div class="cat-ch"><span class="cat-ch-icon">#</span> open-a-ticket <span class="cat-ch-purpose">help</span></div>
+            <div class="cat-ch"><span class="cat-ch-icon">#</span> faq <span class="cat-ch-purpose">self-serve</span></div>
+            <div class="cat-ch"><span class="cat-ch-icon">#</span> known-issues <span class="cat-ch-purpose">status</span></div>
+          </div>
+        </div>
+
+        <!-- FEEDBACK -->
+        <div class="cat-card">
+          <div class="cat-card-header">
+            <div class="cat-dot" style="background:#F05B5B"></div>
+            <span class="cat-card-name">Feedback</span>
+          </div>
+          <div class="cat-channels">
+            <div class="cat-ch"><span class="cat-ch-icon">#</span> bug-reports <span class="cat-ch-purpose">issues</span></div>
+            <div class="cat-ch"><span class="cat-ch-icon">#</span> suggestions <span class="cat-ch-purpose">ideas</span></div>
+            <div class="cat-ch"><span class="cat-ch-icon">#</span> feature-votes <span class="cat-ch-purpose">polls</span></div>
+          </div>
+        </div>
+
+        <!-- STAFF -->
+        <div class="cat-card">
+          <div class="cat-card-header">
+            <div class="cat-dot" style="background:#6B7280"></div>
+            <span class="cat-card-name">Staff (private)</span>
+          </div>
+          <div class="cat-channels">
+            <div class="cat-ch"><span class="cat-ch-icon">🔒</span> staff-general <span class="cat-ch-purpose">internal</span></div>
+            <div class="cat-ch"><span class="cat-ch-icon">🔒</span> mod-log <span class="cat-ch-purpose">audit</span></div>
+            <div class="cat-ch"><span class="cat-ch-icon">🔒</span> reports-inbox <span class="cat-ch-purpose">flags</span></div>
+            <div class="cat-ch"><span class="cat-ch-icon">🔒</span> dev-updates <span class="cat-ch-purpose">builds</span></div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <div class="legend">
+      <div class="legend-item"><span class="legend-icon">#</span> Text channel</div>
+      <div class="legend-item"><span class="legend-icon">🔊</span> Voice channel</div>
+      <div class="legend-item"><span class="legend-icon">🔒</span> Staff only</div>
+      <div class="legend-item" style="color:#43E97B"><span class="legend-icon">↗</span> Bot-powered tickets</div>
+      <div class="legend-item" style="color:#FFD166"><span class="legend-icon">●</span> Premium highlighted</div>
+      <div class="legend-item" style="color:#5B6CF0"><span class="legend-icon">●</span> Read-only for members</div>
+    </div>
+  </div>
+</div>
+
+<!-- NOTES -->
+<div class="notes">
+  <div class="note-card">
+    <h4 style="color:#5B6CF0">⭐ Roles to Create</h4>
+    <ul>
+      <li>Founder</li>
+      <li>Head Moderator</li>
+      <li>Senior Moderator</li>
+      <li>Moderator</li>
+      <li>Trial Moderator</li>
+      <li>Support Agent</li>
+      <li>Partnership Manager</li>
+      <li>Community Helper</li>
+      <li>Beta Tester</li>
+      <li>Premium ⭐</li>
+      <li>Member</li>
+    </ul>
+  </div>
+
+  <div class="note-card">
+    <h4 style="color:#43E97B">🤖 Bot Channels</h4>
+    <ul>
+      <li>open-a-ticket → ticket bot</li>
+      <li>feature-votes → poll bot</li>
+      <li>changelogs → webhook from GitHub/Railway</li>
+      <li>announcements → read-only, staff post only</li>
+      <li>mod-log → Nebula bot auto-logs</li>
+      <li>reports-inbox → Nebula report command feeds here</li>
+    </ul>
+  </div>
+
+  <div class="note-card">
+    <h4 style="color:#FFD166">💡 Tips</h4>
+    <ul>
+      <li>Pin the invite link + bot add link in start-here</li>
+      <li>Use slowmode on general (5s)</li>
+      <li>Gate server-showcase behind Member role (stops spam)</li>
+      <li>Add a welcome bot to auto-assign Member role</li>
+      <li>premium channel → read-only embed with pricing</li>
+      <li>Use forum channel for suggestions (easier to vote)</li>
+    </ul>
+  </div>
+
+  <div class="note-card">
+    <h4 style="color:#A78BFA">🚀 Later (Phase 2)</h4>
+    <ul>
+      <li>#beta-testing (gated to Beta Tester role)</li>
+      <li>#partner-news (webhook from partner servers)</li>
+      <li>#leaderboard (monthly top bumpers)</li>
+      <li>#events (community events channel)</li>
+      <li>Stage channel for AMAs</li>
+      <li>Dedicated Premium voice lounge</li>
+    </ul>
+  </div>
+</div>
+
+</body>
+</html>

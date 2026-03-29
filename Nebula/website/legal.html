@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Legal — Nebula by Server Builders</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,300&display=swap" rel="stylesheet">
+<style>
+:root{
+  --blue:#5B6CF0;--dark:#0D0E1A;--dark2:#13142A;--dark3:#1A1B30;
+  --white:#F0F0FF;--subtle:#8888AA;--border:rgba(91,108,240,0.18);
+  --gold:#FFD166;--green:#43E97B;--red:#F05B5B;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'DM Sans',sans-serif;background:var(--dark);color:var(--white);line-height:1.7}
+a{color:var(--blue);text-decoration:none}
+a:hover{text-decoration:underline}
+
+/* Nav */
+nav{background:var(--dark2);border-bottom:1px solid var(--border);padding:0 48px;display:flex;align-items:center;gap:32px;height:60px;position:sticky;top:0;z-index:100}
+.nav-logo{font-family:'Syne',sans-serif;font-weight:800;font-size:1.1rem;color:var(--white);text-decoration:none;display:flex;align-items:center;gap:6px}
+.nav-logo span{color:var(--blue)}
+.nav-links{display:flex;gap:6px;margin-left:auto}
+.nav-link{color:var(--subtle);font-size:.85rem;padding:6px 12px;border-radius:8px;transition:all .15s}
+.nav-link:hover{color:var(--white);background:rgba(255,255,255,.06);text-decoration:none}
+
+/* Layout */
+.container{max-width:800px;margin:0 auto;padding:0 24px}
+
+/* Hero */
+.legal-hero{padding:56px 0 40px;border-bottom:1px solid var(--border)}
+.legal-hero h1{font-family:'Syne',sans-serif;font-weight:800;font-size:2.2rem;margin-bottom:8px}
+.legal-hero p{color:var(--subtle);font-size:.95rem}
+.legal-hero .updated{font-size:.8rem;color:var(--subtle);margin-top:12px;padding:6px 12px;background:rgba(255,255,255,.04);border-radius:6px;display:inline-block}
+
+/* Tab nav */
+.tab-nav{display:flex;gap:4px;padding:20px 0 0;overflow-x:auto}
+.tab-btn{padding:8px 20px;border-radius:8px 8px 0 0;border:1px solid var(--border);border-bottom:none;background:var(--dark2);color:var(--subtle);font-family:'DM Sans',sans-serif;font-size:.88rem;font-weight:600;cursor:pointer;transition:all .15s;white-space:nowrap}
+.tab-btn.active{background:var(--dark3);color:var(--white);border-color:rgba(91,108,240,.35);border-bottom:1px solid var(--dark3)}
+.tab-btn:hover:not(.active){color:var(--white)}
+
+/* Content */
+.tab-content{display:none;background:var(--dark3);border:1px solid rgba(91,108,240,.2);border-radius:0 12px 12px 12px;padding:36px 40px;margin-bottom:48px}
+.tab-content.active{display:block}
+
+h2{font-family:'Syne',sans-serif;font-weight:700;font-size:1.2rem;color:var(--white);margin:28px 0 10px}
+h2:first-child{margin-top:0}
+h3{font-size:1rem;font-weight:600;color:var(--blue);margin:20px 0 8px}
+p{color:#C0C2D8;font-size:.92rem;margin-bottom:12px}
+ul,ol{color:#C0C2D8;font-size:.92rem;padding-left:20px;margin-bottom:12px}
+li{margin-bottom:6px}
+.highlight{background:rgba(91,108,240,.1);border-left:3px solid var(--blue);border-radius:0 8px 8px 0;padding:12px 16px;margin:16px 0;font-size:.9rem;color:#D0D3F0}
+.warn{background:rgba(240,91,91,.08);border-left:3px solid var(--red);border-radius:0 8px 8px 0;padding:12px 16px;margin:16px 0;font-size:.9rem;color:#F0D0D0}
+.good{background:rgba(67,233,123,.08);border-left:3px solid var(--green);border-radius:0 8px 8px 0;padding:12px 16px;margin:16px 0;font-size:.9rem;color:#C0F0D0}
+.divider{border:none;border-top:1px solid var(--border);margin:24px 0}
+
+/* FAQ accordion */
+.faq-item{border:1px solid var(--border);border-radius:10px;margin-bottom:8px;overflow:hidden}
+.faq-q{padding:14px 18px;cursor:pointer;display:flex;justify-content:space-between;align-items:center;font-weight:600;font-size:.92rem;transition:background .15s;user-select:none}
+.faq-q:hover{background:rgba(255,255,255,.04)}
+.faq-q.open{background:rgba(91,108,240,.08);color:var(--blue)}
+.faq-q .arrow{transition:transform .2s;font-size:.75rem;opacity:.6}
+.faq-q.open .arrow{transform:rotate(180deg)}
+.faq-a{display:none;padding:0 18px 16px;color:#C0C2D8;font-size:.9rem;border-top:1px solid var(--border)}
+.faq-a.open{display:block}
+
+/* Contact */
+.contact-box{background:var(--dark2);border:1px solid var(--border);border-radius:12px;padding:24px;text-align:center;margin-top:16px}
+
+/* Footer */
+footer{background:var(--dark2);border-top:1px solid var(--border);padding:28px 48px;display:flex;justify-content:space-between;align-items:center;flex-wrap:gap}
+.footer-logo{font-family:'Syne',sans-serif;font-weight:700;font-size:.95rem}
+.footer-links{display:flex;gap:20px}
+.footer-links a{color:var(--subtle);font-size:.82rem}
+.footer-links a:hover{color:var(--white)}
+
+@media(max-width:640px){
+  nav{padding:0 16px}
+  .tab-content{padding:24px 20px}
+  .tab-btn{padding:7px 14px;font-size:.8rem}
+  footer{flex-direction:column;gap:12px;text-align:center}
+}
+</style>
+</head>
+<body>
+
+<nav>
+  <a class="nav-logo" href="index.html"><span>✦</span> Nebula</a>
+  <div class="nav-links">
+    <a class="nav-link" href="index.html">Home</a>
+    <a class="nav-link" href="listing.html">Directory</a>
+    <a class="nav-link" href="dashboard.html">Dashboard</a>
+  </div>
+</nav>
+
+<div class="container">
+  <div class="legal-hero">
+    <h1>Legal</h1>
+    <p>Terms of Service, Privacy Policy, and Refund Policy for Nebula by Server Builders. Looking for answers? <a href="faq.html">Visit the FAQ →</a></p>
+    <span class="updated">Last updated: March 2026</span>
+  </div>
+
+  <div class="tab-nav">
+    <button class="tab-btn active" onclick="showTab('tos')">Terms of Service</button>
+    <button class="tab-btn" onclick="showTab('privacy')">Privacy Policy</button>
+    <button class="tab-btn" onclick="showTab('refund')">Refund Policy</button>
+  </div>
+
+  <!-- ── Terms of Service ── -->
+  <div class="tab-content active" id="tab-tos">
+    <h2>Terms of Service</h2>
+    <p>By using Nebula ("the Service") including the Discord bot, website dashboard, server directory, and related features - you agree to these Terms. If you do not agree, do not use the Service.</p>
+
+    <div class="highlight">Nebula is operated by Server Builders. These Terms govern your access to and use of all Nebula products and services.</div>
+
+    <h2>1. Eligibility</h2>
+    <p>You must be at least 13 years old to use Nebula. By using the Service you confirm that you meet this requirement.</p>
+
+    <h2>2. Your Account</h2>
+    <p>Nebula uses Discord OAuth for authentication. You are responsible for all activity that occurs through your account. You must not share login credentials or use another person's account.</p>
+
+    <h2>3. Acceptable Use</h2>
+    <p>When using Nebula, you agree <strong>not</strong> to:</p>
+    <ul>
+      <li>Use the Service for any illegal purpose or in violation of Discord's Terms of Service</li>
+      <li>Post or broadcast spam, scam links, phishing content, or malware</li>
+      <li>Harass, threaten, or harm other users or Discord Servers</li>
+      <li>Attempt to reverse-engineer, scrape, or exploit the bot or dashboard</li>
+      <li>Use selfbots to automatically use the bot, website and other related features</li>
+      <li>Submit false information to the server directory or collab system</li>
+      <li>Circumvent rate limits, bans, or moderation systems</li>
+      <li>Use Nebula to advertise servers that violate Discord's Community Guidelines and Terms of Service</li>
+    </ul>
+
+    <h2>4. Server Listings</h2>
+    <p>Servers listed in the Nebula directory must comply with Discord's Terms of Service and Community Guidelines. We reserve the right to remove any listing at any time without notice. Servers found to be promoting hate speech, NSFW content in unverified servers, or illegal activity will be permanently removed and blacklisted.</p>
+
+    <h2>5. Collab System</h2>
+    <p>The collaboration request system is provided for legitimate server partnership purposes. Misuse — including spam requests, impersonation, or abusive messages — will result in account suspension and server blacklisting.</p>
+
+    <h2>6. Premium Services</h2>
+    <p>Premium features are subject to additional payment terms. Please see our Refund Policy for details on premium purchases.</p>
+
+    <h2>7. Service Availability</h2>
+    <p>We aim for high availability but make no guarantee of uninterrupted service. We may suspend, modify, or discontinue any feature at any time. We are not liable for any loss resulting from service downtime.</p>
+
+    <h2>8. Intellectual Property</h2>
+    <p>All Nebula branding, code, and content remains the property of Server Builders. You may not copy, redistribute, or create derivative works without written permission.</p>
+
+    <h2>9. Termination</h2>
+    <p>We may suspend or terminate your access to the Service at any time, with or without notice, if you violate these Terms. You may stop using the Service at any time.</p>
+
+    <div class="warn">Violation of these Terms may result in permanent blacklisting from all Nebula services, including the server directory and bot features.</div>
+
+    <h2>10. Limitation of Liability</h2>
+    <p>To the fullest extent permitted by law, Server Builders shall not be liable for any indirect, incidental, or consequential damages arising from your use of the Service.</p>
+
+    <h2>11. Changes to Terms</h2>
+    <p>We may update these Terms at any time. Continued use of the Service after changes constitutes acceptance of the new Terms. We will make reasonable efforts to notify users of significant changes.</p>
+
+    <h2>12. Contact</h2>
+    <p>For questions about these Terms, join our <a href="https://discord.gg/mgSGZJM6yA">support server</a>.</p>
+  </div>
+
+  <!-- ── Privacy Policy ── -->
+  <div class="tab-content" id="tab-privacy">
+    <h2>Privacy Policy</h2>
+    <p>This Privacy Policy explains what data Nebula collects, how it is used, and your rights regarding that data.</p>
+
+    <div class="good">We are committed to collecting only the data necessary to operate the Service and never sell your personal information.</div>
+
+    <h2>1. Data We Collect</h2>
+
+    <h3>Via Discord OAuth</h3>
+    <ul>
+      <li><strong>Discord User ID</strong> — to identify your account</li>
+      <li><strong>Username & discriminator</strong> — for display in the dashboard</li>
+      <li><strong>Avatar hash</strong> — for your profile picture</li>
+      <li><strong>Guild list (admin guilds only)</strong> — to show servers you can manage</li>
+    </ul>
+    <p>We do <strong>not</strong> read your messages, access your friends list, or request any permissions beyond basic identification and guild list.</p>
+
+    <h3>Via the Bot</h3>
+    <ul>
+      <li><strong>Server ID, name, description</strong> — for directory listings</li>
+      <li><strong>Member count</strong> — updated during bump events</li>
+      <li><strong>Channel IDs</strong> — for bump and log channel configuration</li>
+      <li><strong>User IDs</strong> — for blacklist tracking and warn systems</li>
+      <li><strong>Automod trigger data</strong> — content snippets when rules are violated (stored for review, not permanently retained)</li>
+    </ul>
+
+    <h3>Via the Dashboard</h3>
+    <ul>
+      <li>Server configuration data you enter (descriptions, invite links, setup choices)</li>
+      <li>Collab messages sent through the dashboard thread system</li>
+    </ul>
+
+    <h2>2. How We Use Your Data</h2>
+    <ul>
+      <li>To operate the bot and dashboard features</li>
+      <li>To display your server in the public directory (only with your consent via /setup)</li>
+      <li>To enforce our Terms of Service and community guidelines</li>
+      <li>To send bump broadcasts to other servers</li>
+      <li>To track milestones and growth statistics</li>
+    </ul>
+
+    <h2>3. Data Sharing</h2>
+    <p>We do not sell, rent, or share your personal data with third parties for marketing purposes. Data may be shared:</p>
+    <ul>
+      <li>With <strong>Supabase</strong> (our database provider) for storage</li>
+      <li>With <strong>Discord</strong> as required by OAuth and bot operations</li>
+      <li>If required by law enforcement with valid legal process</li>
+    </ul>
+
+    <h2>4. Data Retention</h2>
+    <ul>
+      <li>Server data is retained while your server is registered with Nebula</li>
+      <li>Servers inactive for 30 days receive a warning; data is removed after 37 days of inactivity</li>
+      <li>Collab messages are automatically deleted after 14 days</li>
+      <li>You can request data deletion at any time via our support server</li>
+    </ul>
+
+    <h2>5. Your Rights</h2>
+    <p>You have the right to:</p>
+    <ul>
+      <li>Request a copy of data we hold about your server or account</li>
+      <li>Request deletion of your data</li>
+      <li>Remove your server from the public directory via /setup</li>
+      <li>Revoke Nebula's Discord OAuth access at any time via Discord settings</li>
+    </ul>
+
+    <h2>6. Cookies & Local Storage</h2>
+    <p>The dashboard uses <code>sessionStorage</code> and <code>localStorage</code> to store your Discord session token and dashboard preferences. No third-party tracking cookies are used.</p>
+
+    <h2>7. Security</h2>
+    <p>We use industry-standard security practices including encrypted database connections and row-level security policies. However, no system is 100% secure — please do not share sensitive information via collab messages.</p>
+
+    <h2>8. Contact</h2>
+    <p>For privacy requests, join our <a href="https://discord.gg/mgSGZJM6yA">support server</a> or open a ticket.</p>
+  </div>
+
+  <!-- ── Refund Policy ── -->
+  <div class="tab-content" id="tab-refund">
+    <h2>Refund Policy</h2>
+    <p>This policy applies to all premium purchases made through Nebula by Server Builders.</p>
+
+    <div class="highlight">We want you to be satisfied with your purchase. If something isn't right, we'll work with you to make it right.</div>
+
+    <h2>1. Premium Features</h2>
+    <p>Nebula Premium unlocks additional features for your Discord server, including enhanced analytics, priority bumping, additional collab slots, and custom milestone rewards. Premium is sold as a subscription or one-time purchase on a per-server basis.</p>
+
+    <h2>2. Eligibility for Refunds</h2>
+    <p>You may be eligible for a full refund if:</p>
+    <ul>
+      <li>You request a refund within <strong>48 hours</strong> of purchase and have not used any premium features</li>
+      <li>There was a technical error that prevented you from accessing premium features</li>
+      <li>You were charged incorrectly (duplicate charges, wrong amount)</li>
+    </ul>
+
+    <h3>Partial Refunds</h3>
+    <p>For subscription plans cancelled after the 48-hour window, we may offer a pro-rata refund for unused time at our discretion. Please contact support to discuss your situation.</p>
+
+    <h2>3. Non-Refundable Situations</h2>
+    <div class="warn">Refunds will <strong>not</strong> be issued in the following situations:</div>
+    <ul>
+      <li>Your server was blacklisted from Nebula due to violations of our Terms of Service</li>
+      <li>You changed your mind after 48 hours and have used premium features</li>
+      <li>Your Discord server was deleted or you left as owner</li>
+      <li>The premium period has fully elapsed</li>
+      <li>Requests made without proof of purchase</li>
+    </ul>
+
+    <h2>4. How to Request a Refund</h2>
+    <ol>
+      <li>Join our <a href="https://discord.gg/mgSGZJM6yA">support server</a></li>
+      <li>Open a ticket in the #support channel</li>
+      <li>Provide your server ID, purchase date, and reason for the refund request</li>
+      <li>Our team will respond within 24–48 hours</li>
+    </ol>
+
+    <h2>5. Processing Time</h2>
+    <p>Approved refunds are processed within 5–10 business days depending on your payment method. Payment processor fees are non-recoverable and may be deducted from the refund amount.</p>
+
+    <h2>6. Chargebacks</h2>
+    <p>If you initiate a chargeback without first contacting us, your server will be immediately suspended from premium services and may be blacklisted. We encourage you to contact us first — we're happy to help.</p>
+
+    <h2>7. Changes to This Policy</h2>
+    <p>We reserve the right to update this policy at any time. The policy in effect at the time of your purchase applies to that transaction.</p>
+  </div>
+
+  </div>
+</div>
+
+<footer>
+    <div class="footer-logo">✦ Nebula by Server Builders</div>
+
+  <div class="footer-links">
+    <a href="index.html">Home</a>
+    <a href="listing.html">Directory</a>
+    <a href="dashboard.html">Dashboard</a>
+    <a href="faq.html">FAQ</a>
+    <a href="legal.html">Legal</a>
+  </div>
+</footer>
+
+<script>
+/* Tab switching */
+function showTab(tab){
+  const buttons = document.querySelectorAll(".tab-btn");
+  const contents = document.querySelectorAll(".tab-content");
+
+  buttons.forEach(btn=>{
+    btn.classList.remove("active");
+  });
+
+  contents.forEach(c=>{
+    c.classList.remove("active");
+  });
+
+  document.querySelector(`#tab-${tab}`).classList.add("active");
+  event.target.classList.add("active");
+}
+
+/* FAQ accordion (used if FAQ items exist) */
+document.querySelectorAll(".faq-q").forEach(q=>{
+  q.addEventListener("click",()=>{
+    const answer = q.nextElementSibling;
+
+    q.classList.toggle("open");
+    answer.classList.toggle("open");
+  });
+});
+</script>
+
+</body>
+</html>

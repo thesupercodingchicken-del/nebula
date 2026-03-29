@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FAQ — Nebula by Server Builders</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,300&display=swap" rel="stylesheet">
+<style>
+:root{
+  --blue:#5B6CF0;--dark:#0D0E1A;--dark2:#13142A;--dark3:#1A1B30;
+  --white:#F0F0FF;--subtle:#8888AA;--border:rgba(91,108,240,0.18);
+  --gold:#FFD166;--green:#43E97B;--red:#F05B5B;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'DM Sans',sans-serif;background:var(--dark);color:var(--white);line-height:1.7}
+a{color:var(--blue);text-decoration:none}
+a:hover{text-decoration:underline}
+nav{background:var(--dark2);border-bottom:1px solid var(--border);padding:0 48px;display:flex;align-items:center;gap:32px;height:60px;position:sticky;top:0;z-index:100}
+.nav-logo{font-family:'Syne',sans-serif;font-weight:800;font-size:1.1rem;color:var(--white);text-decoration:none;display:flex;align-items:center;gap:6px}
+.nav-logo span{color:var(--blue)}
+.nav-links{display:flex;gap:6px;margin-left:auto}
+.nav-link{color:var(--subtle);font-size:.85rem;padding:6px 12px;border-radius:8px;transition:all .15s}
+.nav-link:hover{color:var(--white);background:rgba(255,255,255,.06);text-decoration:none}
+.container{max-width:820px;margin:0 auto;padding:0 24px}
+.hero{padding:56px 0 36px;border-bottom:1px solid var(--border);margin-bottom:36px}
+.hero h1{font-family:'Syne',sans-serif;font-weight:800;font-size:2.2rem;margin-bottom:8px}
+.hero p{color:var(--subtle);font-size:.95rem;margin-bottom:14px}
+.search-wrap{position:relative;max-width:440px}
+.search-wrap input{width:100%;background:var(--dark3);border:1px solid var(--border);border-radius:10px;color:var(--white);padding:10px 16px 10px 38px;font-size:.9rem;font-family:inherit;outline:none;transition:border-color .15s}
+.search-wrap input:focus{border-color:var(--blue)}
+.search-wrap .search-icon{position:absolute;left:12px;top:50%;transform:translateY(-50%);font-size:.9rem;opacity:.4;pointer-events:none}
+.category-nav{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:32px}
+.cat-btn{padding:6px 16px;border-radius:20px;border:1px solid var(--border);background:var(--dark3);color:var(--subtle);font-size:.82rem;font-weight:600;cursor:pointer;transition:all .15s;font-family:inherit}
+.cat-btn:hover,.cat-btn.active{background:rgba(91,108,240,.15);border-color:rgba(91,108,240,.5);color:var(--white)}
+.faq-section{margin-bottom:36px}
+.section-label{font-family:'Syne',sans-serif;font-weight:700;font-size:.78rem;text-transform:uppercase;letter-spacing:.1em;color:var(--blue);margin-bottom:14px;display:flex;align-items:center;gap:8px}
+.section-label::after{content:'';flex:1;height:1px;background:var(--border)}
+.faq-item{border:1px solid var(--border);border-radius:10px;margin-bottom:8px;overflow:hidden;transition:border-color .15s}
+.faq-item:hover{border-color:rgba(91,108,240,.35)}
+.faq-item.hidden{display:none}
+.faq-q{padding:14px 18px;cursor:pointer;display:flex;justify-content:space-between;align-items:center;font-weight:600;font-size:.92rem;transition:background .15s;user-select:none;gap:12px}
+.faq-q:hover{background:rgba(255,255,255,.04)}
+.faq-q.open{background:rgba(91,108,240,.08);color:var(--blue)}
+.faq-q .arrow{transition:transform .2s;font-size:.75rem;opacity:.6;flex-shrink:0}
+.faq-q.open .arrow{transform:rotate(180deg)}
+.faq-a{display:none;padding:0 18px 16px;color:#C0C2D8;font-size:.9rem;border-top:1px solid var(--border);line-height:1.7}
+.faq-a.open{display:block}
+.faq-a code{background:rgba(91,108,240,.15);border-radius:4px;padding:1px 5px;font-size:.85em;color:#A8B4FF}
+.contact-box{background:var(--dark3);border:1px solid var(--border);border-radius:14px;padding:32px;text-align:center;margin:40px 0 56px}
+.contact-box h3{font-family:'Syne',sans-serif;font-weight:700;font-size:1.1rem;margin-bottom:8px}
+.contact-box p{color:var(--subtle);font-size:.9rem;margin-bottom:20px}
+.btn-discord{display:inline-flex;align-items:center;gap:8px;background:#5865F2;color:#fff;padding:10px 24px;border-radius:10px;font-weight:700;font-size:.9rem;text-decoration:none;transition:opacity .15s}
+.btn-discord:hover{opacity:.88;text-decoration:none}
+footer{background:var(--dark2);border-top:1px solid var(--border);padding:28px 48px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px}
+.footer-logo{font-family:'Syne',sans-serif;font-weight:700;font-size:.95rem}
+.footer-links{display:flex;gap:20px}
+.footer-links a{color:var(--subtle);font-size:.82rem}
+.footer-links a:hover{color:var(--white)}
+.no-results{display:none;text-align:center;padding:40px 0;color:var(--subtle);font-size:.95rem}
+@media(max-width:640px){
+  nav{padding:0 16px}
+  .hero{padding:36px 0 24px}
+  footer{flex-direction:column;text-align:center}
+}
+</style>
+</head>
+<body>
+
+<nav>
+  <a class="nav-logo" href="index.html"><span>✦</span> Nebula</a>
+  <div class="nav-links">
+    <a class="nav-link" href="index.html">Home</a>
+    <a class="nav-link" href="listing.html">Directory</a>
+    <a class="nav-link" href="dashboard.html">Dashboard</a>
+    <a class="nav-link" href="legal.html">Legal</a>
+  </div>
+</nav>
+
+<div class="container">
+  <div class="hero">
+    <h1>Frequently Asked Questions</h1>
+    <p>Find answers to common questions about Nebula. Can't find yours? Join our support server.</p>
+    <div class="search-wrap">
+      <span class="search-icon">🔍</span>
+      <input type="text" id="faq-search" placeholder="Search questions…" oninput="filterFaq(this.value)">
+    </div>
+  </div>
+
+  <div class="category-nav">
+    <button class="cat-btn active" onclick="filterCat('all',this)">All</button>
+    <button class="cat-btn" onclick="filterCat('getting-started',this)">Getting Started</button>
+    <button class="cat-btn" onclick="filterCat('bump',this)">Bump System</button>
+    <button class="cat-btn" onclick="filterCat('collabs',this)">Collabs</button>
+    <button class="cat-btn" onclick="filterCat('builder',this)">Server Builder</button>
+    <button class="cat-btn" onclick="filterCat('premium',this)">Premium</button>
+    <button class="cat-btn" onclick="filterCat('moderation',this)">Moderation</button>
+    <button class="cat-btn" onclick="filterCat('dashboard',this)">Dashboard</button>
+  </div>
+
+  <div id="no-results" class="no-results">No results found — try a different search term or <a href="https://discord.gg/mgSGZJM6yA">ask in our support server</a>.</div>
+
+  <!-- Getting Started -->
+  <div class="faq-section" data-cat="getting-started">
+    <div class="section-label">Getting Started</div>
+
+    <div class="faq-item" data-cat="getting-started">
+      <div class="faq-q" onclick="toggleFaq(this)">How do I add Nebula to my server? <span class="arrow">▼</span></div>
+      <div class="faq-a">Click the "Add to Discord" button on the homepage or use the bot invite link. Once added, run <code>/setup</code> in your server to configure Nebula and register your server in the network.</div>
+    </div>
+    <div class="faq-item" data-cat="getting-started">
+      <div class="faq-q" onclick="toggleFaq(this)">What permissions does Nebula need? <span class="arrow">▼</span></div>
+      <div class="faq-a">Nebula requires Send Messages, Embed Links, and Read Message History at minimum. Manage Channels and Manage Roles are needed for the Server Builder. All other permissions are optional depending on which features you use.</div>
+    </div>
+    <div class="faq-item" data-cat="getting-started">
+      <div class="faq-q" onclick="toggleFaq(this)">What is the Nebula network? <span class="arrow">▼</span></div>
+      <div class="faq-a">The Nebula network is a cross-server community of Discord servers. Once you register with <code>/setup</code>, your server joins the network and can send/receive bump broadcasts, request collabs with other servers, appear in the directory, and track growth analytics.</div>
+    </div>
+    <div class="faq-item" data-cat="getting-started">
+      <div class="faq-q" onclick="toggleFaq(this)">How do I set up automod? <span class="arrow">▼</span></div>
+      <div class="faq-a">Use <code>/automod setup</code> to set a log channel, <code>/automod words</code> to add banned words (one per line), and <code>/automod links</code> to add banned domains. Automod checks bump messages, server descriptions, and collab messages automatically.</div>
+    </div>
+  </div>
+
+  <!-- Dashboard -->
+  <div class="faq-section" data-cat="dashboard">
+    <div class="section-label">Dashboard</div>
+
+    <div class="faq-item" data-cat="dashboard">
+      <div class="faq-q" onclick="toggleFaq(this)">How do I access the dashboard? <span class="arrow">▼</span></div>
+      <div class="faq-a">Visit the dashboard URL and click "Continue with Discord". You'll need to be the owner or an admin of the server you want to manage. The dashboard shows all servers where you have administrator permissions.</div>
+    </div>
+    <div class="faq-item" data-cat="dashboard">
+      <div class="faq-q" onclick="toggleFaq(this)">My server isn't showing in the dashboard — why? <span class="arrow">▼</span></div>
+      <div class="faq-a">Make sure you've run <code>/setup</code> in the server and that you have Administrator permission in that server. If it still doesn't appear, try refreshing the page or re-logging in.</div>
+    </div>
+    <div class="faq-item" data-cat="dashboard">
+      <div class="faq-q" onclick="toggleFaq(this)">Can I manage multiple servers from one account? <span class="arrow">▼</span></div>
+      <div class="faq-a">Yes — the dashboard shows a server switcher on the left sidebar. You can switch between any server where you have admin permissions and Nebula is installed.</div>
+    </div>
+  </div>
+
+  <!-- Bump System -->
+  <div class="faq-section" data-cat="bump">
+    <div class="section-label">Bump System</div>
+
+    <div class="faq-item" data-cat="bump">
+      <div class="faq-q" onclick="toggleFaq(this)">How does bumping work? <span class="arrow">▼</span></div>
+      <div class="faq-a">Run <code>/bump</code> in your server. Your server's embed will be broadcast to every other registered server that has a bump receive channel set up. There is a cooldown between bumps — Premium servers get a shorter cooldown.</div>
+    </div>
+    <div class="faq-item" data-cat="bump">
+      <div class="faq-q" onclick="toggleFaq(this)">How do I receive bumps from other servers? <span class="arrow">▼</span></div>
+      <div class="faq-a">Go to the dashboard → Setup, then select your bump receive channel from the dropdown. Or run <code>/setup</code> and configure the bump channel there. Once configured, your channel will automatically receive bump broadcasts.</div>
+    </div>
+    <div class="faq-item" data-cat="bump">
+      <div class="faq-q" onclick="toggleFaq(this)">Why didn't my bump reach all servers? <span class="arrow">▼</span></div>
+      <div class="faq-a">Bump broadcasts respect a 30-minute per-channel cooldown to prevent spam. If a server received a bump from you within the last 30 minutes, it's skipped. This is normal behaviour and protects the network from spam.</div>
+    </div>
+    <div class="faq-item" data-cat="bump">
+      <div class="faq-q" onclick="toggleFaq(this)">My bump was blocked by automod — what does that mean? <span class="arrow">▼</span></div>
+      <div class="faq-a">Your bump message, server description, or invite link may contain a word or domain that's on the global or server-specific banned list. Check with your server admin or contact support if you believe this is an error.</div>
+    </div>
+  </div>
+
+  <!-- Collabs -->
+  <div class="faq-section" data-cat="collabs">
+    <div class="section-label">Collabs</div>
+
+    <div class="faq-item" data-cat="collabs">
+      <div class="faq-q" onclick="toggleFaq(this)">How do collab requests work? <span class="arrow">▼</span></div>
+      <div class="faq-a">Go to the Collabs tab in the dashboard. Click "New Request", enter the target server's ID, select the collab type, and send your message. The server owner will see it in their Inbox and can accept or decline. If accepted, a shared chat thread opens for both parties.</div>
+    </div>
+    <div class="faq-item" data-cat="collabs">
+      <div class="faq-q" onclick="toggleFaq(this)">How long do collab conversations stay open? <span class="arrow">▼</span></div>
+      <div class="faq-a">Collab messages are automatically archived after 14 days of inactivity. If neither party sends a message for 3 days after a collab is accepted, it may be automatically marked as expired.</div>
+    </div>
+    <div class="faq-item" data-cat="collabs">
+      <div class="faq-q" onclick="toggleFaq(this)">Can I decline a collab request? <span class="arrow">▼</span></div>
+      <div class="faq-a">Yes — open the Inbox tab in the dashboard, find the request, and click Decline. The sender will be notified. You can also ignore requests; they expire after 14 days automatically.</div>
+    </div>
+  </div>
+
+  <!-- Server Builder -->
+  <div class="faq-section" data-cat="builder">
+    <div class="section-label">Server Builder</div>
+
+    <div class="faq-item" data-cat="builder">
+      <div class="faq-q" onclick="toggleFaq(this)">How do I use the Server Builder? <span class="arrow">▼</span></div>
+      <div class="faq-a">Go to Server Builder in the dashboard. Add categories with "📁 Category", then click "+" on each category to add channels. Double-click any card to edit its name, type, and description. Set permissions with the 🔓 icon. When ready, click "⚡ Apply to Server" — the bot creates everything within seconds.</div>
+    </div>
+    <div class="faq-item" data-cat="builder">
+      <div class="faq-q" onclick="toggleFaq(this)">What channel types are supported? <span class="arrow">▼</span></div>
+      <div class="faq-a">Text, Voice, Announcement (requires Community to be enabled on your server), Forum, and Stage channels are all supported. Set the type when double-clicking a channel card to edit it.</div>
+    </div>
+    <div class="faq-item" data-cat="builder">
+      <div class="faq-q" onclick="toggleFaq(this)">How do permissions work in the builder? <span class="arrow">▼</span></div>
+      <div class="faq-a">Click the 🔓 icon on any category or channel card to open the permissions editor. Select a role from your Role Hierarchy panel, then set each permission to Allow ✓, Neutral –, or Deny ✗. These will be applied as permission overwrites when the bot creates the channel.</div>
+    </div>
+    <div class="faq-item" data-cat="builder">
+      <div class="faq-q" onclick="toggleFaq(this)">Why did "Apply to Server" fail or time out? <span class="arrow">▼</span></div>
+      <div class="faq-a">Common reasons: (1) The bot doesn't have Manage Channels or Manage Roles permissions. (2) The bot is offline — check your bot console. (3) You have Community features disabled but added Announcement channels — these fall back to text channels in that case. The modal will show the exact error.</div>
+    </div>
+    <div class="faq-item" data-cat="builder">
+      <div class="faq-q" onclick="toggleFaq(this)">Will the builder delete my existing channels? <span class="arrow">▼</span></div>
+      <div class="faq-a">No — the builder only creates new channels and roles. It never deletes, modifies, or moves any existing channels or roles in your server.</div>
+    </div>
+    <div class="faq-item" data-cat="builder">
+      <div class="faq-q" onclick="toggleFaq(this)">Can I save my layout and use it later? <span class="arrow">▼</span></div>
+      <div class="faq-a">Yes — your whiteboard is automatically saved to your browser's local storage. It persists until you clear it with the 🗑 button or your browser cache is cleared. Use the Export button to download a PDF copy of your layout.</div>
+    </div>
+  </div>
+
+  <!-- Premium -->
+  <div class="faq-section" data-cat="premium">
+    <div class="section-label">Premium</div>
+
+    <div class="faq-item" data-cat="premium">
+      <div class="faq-q" onclick="toggleFaq(this)">What does Premium include? <span class="arrow">▼</span></div>
+      <div class="faq-a">Premium unlocks shorter bump cooldowns, priority placement in the server directory, enhanced analytics (Engagement Score, Weekly Insights), additional collab request slots, and custom milestone reward messages. More features are added regularly.</div>
+    </div>
+    <div class="faq-item" data-cat="premium">
+      <div class="faq-q" onclick="toggleFaq(this)">How do I get Premium? <span class="arrow">▼</span></div>
+      <div class="faq-a">Join our support server and open a ticket to enquire about Premium pricing and availability. A team member will assist you with the purchase process.</div>
+    </div>
+    <div class="faq-item" data-cat="premium">
+      <div class="faq-q" onclick="toggleFaq(this)">How do I cancel Premium? <span class="arrow">▼</span></div>
+      <div class="faq-a">Open a ticket in our support server and a team member will process your cancellation. See the <a href="legal.html#refund">Refund Policy</a> for eligibility and timeframes.</div>
+    </div>
+    <div class="faq-item" data-cat="premium">
+      <div class="faq-q" onclick="toggleFaq(this)">Does Premium expire? <span class="arrow">▼</span></div>
+      <div class="faq-a">Premium can be granted as lifetime or time-limited (e.g. 30, 60, 90 days, or 1 year). Your dashboard will show the expiry date on your server's Overview tab. Lifetime premium never expires.</div>
+    </div>
+  </div>
+
+  <!-- Moderation -->
+  <div class="faq-section" data-cat="moderation">
+    <div class="section-label">Moderation & Safety</div>
+
+    <div class="faq-item" data-cat="moderation">
+      <div class="faq-q" onclick="toggleFaq(this)">What happens if my server gets blacklisted? <span class="arrow">▼</span></div>
+      <div class="faq-a">Blacklisted servers are removed from the directory, cannot send or receive bumps, and cannot participate in collabs. If you believe your server was blacklisted in error, open a support ticket with your server ID and an explanation.</div>
+    </div>
+    <div class="faq-item" data-cat="moderation">
+      <div class="faq-q" onclick="toggleFaq(this)">How do I report a server? <span class="arrow">▼</span></div>
+      <div class="faq-a">Click the 🚩 flag button on any bump broadcast or server listing card. Reports are reviewed by our staff team within 24 hours. Provide as much context as possible to help with the review.</div>
+    </div>
+    <div class="faq-item" data-cat="moderation">
+      <div class="faq-q" onclick="toggleFaq(this)">My server data was deleted — why? <span class="arrow">▼</span></div>
+      <div class="faq-a">Servers that haven't used any Nebula bot commands for 30 days receive an inactivity warning DM to the server owner. If no activity occurs within 7 days, server data is automatically removed to keep the network healthy. Run any command to reset the inactivity timer.</div>
+    </div>
+    <div class="faq-item" data-cat="moderation">
+      <div class="faq-q" onclick="toggleFaq(this)">How does automod protect the network? <span class="arrow">▼</span></div>
+      <div class="faq-a">Nebula runs a global banned word and domain list managed by staff. Any bump message, server description, or collab message containing flagged content is blocked before it reaches other servers. Server admins can also add their own banned words and domains using <code>/automod words</code> and <code>/automod links</code>.</div>
+    </div>
+  </div>
+
+  <!-- Contact -->
+  <div class="contact-box">
+    <h3>Still have a question?</h3>
+    <p>Our support team is active in the Nebula Discord server and usually responds within a few hours.</p>
+    <a href="https://discord.gg/mgSGZJM6yA" class="btn-discord">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="white"><path d="M20.317 4.37a19.791 19.791 0 0 0-4.885-1.515.074.074 0 0 0-.079.037c-.21.375-.444.864-.608 1.25a18.27 18.27 0 0 0-5.487 0 12.64 12.64 0 0 0-.617-1.25.077.077 0 0 0-.079-.037A19.736 19.736 0 0 0 3.677 4.37a.07.07 0 0 0-.032.027C.533 9.046-.32 13.58.099 18.057c.003.022.015.042.031.056a19.9 19.9 0 0 0 5.993 3.03.078.078 0 0 0 .084-.028c.462-.63.874-1.295 1.226-1.994a.076.076 0 0 0-.041-.106 13.107 13.107 0 0 1-1.872-.892.077.077 0 0 1-.008-.128 10.2 10.2 0 0 0 .372-.292.074.074 0 0 1 .077-.01c3.928 1.793 8.18 1.793 12.062 0a.074.074 0 0 1 .078.01c.12.098.246.198.373.292a.077.077 0 0 1-.006.127 12.299 12.299 0 0 1-1.873.892.077.077 0 0 0-.041.107c.36.698.772 1.362 1.225 1.993a.076.076 0 0 0 .084.028 19.839 19.839 0 0 0 6.002-3.03.077.077 0 0 0 .032-.054c.5-5.177-.838-9.674-3.549-13.66a.061.061 0 0 0-.031-.03z"/></svg>
+      Join Support Server
+    </a>
+  </div>
+</div>
+
+<footer>
+  <div class="footer-logo">✦ Nebula <span style="color:var(--subtle);font-size:.8rem;font-family:'DM Sans'"> by Server Builders</span></div>
+  <div class="footer-links">
+    <a href="index.html">Home</a>
+    <a href="listing.html">Directory</a>
+    <a href="dashboard.html">Dashboard</a>
+    <a href="legal.html">Legal</a>
+    <a href="https://discord.gg/mgSGZJM6yA">Support</a>
+  </div>
+</footer>
+
+<script>
+let _activeCat = 'all';
+
+function toggleFaq(el) {
+  const ans = el.nextElementSibling;
+  const isOpen = el.classList.contains('open');
+  document.querySelectorAll('.faq-q.open').forEach(q => {
+    q.classList.remove('open');
+    q.nextElementSibling.classList.remove('open');
+  });
+  if (!isOpen) {
+    el.classList.add('open');
+    ans.classList.add('open');
+  }
+}
+
+function filterCat(cat, btn) {
+  _activeCat = cat;
+  document.querySelectorAll('.cat-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  document.querySelectorAll('.faq-section').forEach(sec => {
+    sec.style.display = (cat === 'all' || sec.dataset.cat === cat) ? '' : 'none';
+  });
+  document.querySelectorAll('.faq-item').forEach(item => {
+    const matchesCat = cat === 'all' || item.dataset.cat === cat;
+    item.classList.toggle('hidden', !matchesCat);
+  });
+  checkNoResults();
+}
+
+function filterFaq(query) {
+  const q = query.toLowerCase().trim();
+  document.querySelectorAll('.faq-item').forEach(item => {
+    if (!q) {
+      const matchesCat = _activeCat === 'all' || item.dataset.cat === _activeCat;
+      item.classList.toggle('hidden', !matchesCat);
+      return;
+    }
+    const text = item.textContent.toLowerCase();
+    item.classList.toggle('hidden', !text.includes(q));
+  });
+  // Show all sections when searching
+  if (q) {
+    document.querySelectorAll('.faq-section').forEach(s => s.style.display = '');
+  }
+  checkNoResults();
+}
+
+function checkNoResults() {
+  const visible = [...document.querySelectorAll('.faq-item')].filter(i => !i.classList.contains('hidden'));
+  document.getElementById('no-results').style.display = visible.length ? 'none' : 'block';
+}
+
+// Hash routing
+const hash = window.location.hash.replace('#','');
+if (hash) {
+  const catBtn = [...document.querySelectorAll('.cat-btn')].find(b => b.getAttribute('onclick').includes(`'${hash}'`));
+  if (catBtn) catBtn.click();
+}
+</script>
+</body>
+</html>

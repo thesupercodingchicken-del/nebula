@@ -1,0 +1,460 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title id="page-title">Server — Nebula Network</title>
+    <meta name="description" id="page-description" content="Join a thriving Discord server on the Nebula network. Build. Connect. Grow.">
+    <meta property="og:title" id="og-title" content="Server — Nebula Network">
+    <meta property="og:description" id="og-description" content="Join a thriving Discord server on the Nebula network. Build. Connect. Grow.">
+    <meta property="og:image" id="og-image" content="">
+    <meta property="og:type" content="website">
+    <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,300&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --blue: #5B6CF0;
+            --blue2: #7B8BFF;
+            --blue-dim: rgba(91, 108, 240, 0.12);
+            --dark: #0D0E1A;
+            --dark2: #13142A;
+            --dark3: #1A1B30;
+            --dark4: #20213A;
+            --gold: #FFD166;
+            --green: #43E97B;
+            --red: #F05B5B;
+            --purple: #A78BFA;
+            --white: #F0F0FF;
+            --subtle: #8888AA;
+            --border: rgba(91, 108, 240, 0.18);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'DM Sans', sans-serif;
+            background: linear-gradient(135deg, #0D0E1A 0%, #1A1B30 100%);
+            color: var(--white);
+            min-height: 100vh;
+        }
+
+        header {
+            border-bottom: 1px solid var(--border);
+            padding: 16px 32px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            backdrop-filter: blur(12px);
+            background: rgba(13, 14, 26, 0.95);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .logo {
+            font-family: 'Syne', sans-serif;
+            font-weight: 800;
+            font-size: 1.2rem;
+            text-decoration: none;
+            color: var(--white);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .logo-dot {
+            color: var(--blue);
+        }
+
+        nav {
+            display: flex;
+            gap: 24px;
+            align-items: center;
+        }
+
+        nav a {
+            color: var(--white);
+            text-decoration: none;
+            font-size: 0.9rem;
+            transition: color 0.2s;
+        }
+
+        nav a:hover {
+            color: var(--blue);
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 48px 32px;
+        }
+
+        .hero {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 48px;
+            align-items: center;
+            margin-bottom: 60px;
+        }
+
+        @media (max-width: 768px) {
+            .hero {
+                grid-template-columns: 1fr;
+                gap: 32px;
+            }
+        }
+
+        .hero-content h1 {
+            font-family: 'Syne', sans-serif;
+            font-size: 2.5rem;
+            font-weight: 800;
+            line-height: 1.2;
+            margin-bottom: 16px;
+        }
+
+        .hero-content .subtitle {
+            color: var(--subtle);
+            font-size: 1.1rem;
+            margin-bottom: 24px;
+            line-height: 1.6;
+        }
+
+        .badges {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+            margin-bottom: 24px;
+        }
+
+        .badge {
+            display: inline-block;
+            background: var(--blue-dim);
+            border: 1px solid var(--border);
+            color: var(--blue2);
+            padding: 6px 12px;
+            border-radius: 100px;
+            font-size: 0.75rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+
+        .stats {
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr;
+            gap: 16px;
+            margin-bottom: 32px;
+        }
+
+        .stat {
+            text-align: center;
+        }
+
+        .stat-number {
+            font-family: 'Syne', sans-serif;
+            font-size: 2rem;
+            font-weight: 800;
+            color: var(--gold);
+        }
+
+        .stat-label {
+            font-size: 0.8rem;
+            color: var(--subtle);
+            text-transform: uppercase;
+            margin-top: 4px;
+            letter-spacing: 0.05em;
+        }
+
+        .cta-button {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 14px 32px;
+            background: var(--blue);
+            color: white;
+            border: none;
+            border-radius: 12px;
+            font-family: 'Syne', sans-serif;
+            font-weight: 700;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: all 0.2s;
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        .cta-button:hover {
+            background: var(--blue2);
+            transform: translateY(-2px);
+            box-shadow: 0 8px 32px rgba(91, 108, 240, 0.4);
+        }
+
+        .server-icon {
+            width: 200px;
+            height: 200px;
+            border-radius: 20px;
+            object-fit: cover;
+            border: 2px solid var(--border);
+            background: var(--dark3);
+        }
+
+        .info-section {
+            background: var(--dark2);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 40px;
+            margin-bottom: 40px;
+        }
+
+        .info-section h2 {
+            font-family: 'Syne', sans-serif;
+            font-size: 1.4rem;
+            font-weight: 800;
+            margin-bottom: 16px;
+        }
+
+        .info-section p {
+            color: var(--subtle);
+            line-height: 1.8;
+            font-size: 1rem;
+        }
+
+        .features {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 24px;
+        }
+
+        .feature-card {
+            background: var(--dark3);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 24px;
+            transition: all 0.2s;
+        }
+
+        .feature-card:hover {
+            border-color: var(--blue);
+            box-shadow: 0 0 20px rgba(91, 108, 240, 0.15);
+        }
+
+        .feature-icon {
+            font-size: 2rem;
+            margin-bottom: 12px;
+        }
+
+        .feature-title {
+            font-weight: 700;
+            margin-bottom: 8px;
+            color: var(--white);
+        }
+
+        .feature-desc {
+            font-size: 0.9rem;
+            color: var(--subtle);
+            line-height: 1.6;
+        }
+
+        .loading {
+            text-align: center;
+            padding: 100px 32px;
+            color: var(--subtle);
+        }
+
+        .spinner {
+            display: inline-block;
+            width: 40px;
+            height: 40px;
+            border: 4px solid var(--border);
+            border-top-color: var(--blue);
+            border-radius: 50%;
+            animation: spin 0.8s linear infinite;
+            margin-bottom: 16px;
+        }
+
+        @keyframes spin {
+            to {
+                transform: rotate(360deg);
+            }
+        }
+
+        footer {
+            border-top: 1px solid var(--border);
+            padding: 32px;
+            text-align: center;
+            color: var(--subtle);
+            font-size: 0.85rem;
+            background: var(--dark2);
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <a class="logo" href="index.html">
+            <span class="logo-dot">✦</span> Nebula
+        </a>
+        <nav>
+            <a href="index.html">Home</a>
+            <a href="dashboard.html">Dashboard</a>
+            <a href="https://discord.gg/nebula">Join Network</a>
+        </nav>
+    </header>
+
+    <div class="container">
+        <div id="loading" class="loading">
+            <div class="spinner"></div>
+            <p>Loading server...</p>
+        </div>
+
+        <div id="content" style="display: none;">
+            <div class="hero">
+                <div class="hero-content">
+                    <h1 id="server-name">Loading...</h1>
+                    <p class="subtitle" id="server-description">Loading server information...</p>
+                    
+                    <div class="badges">
+                        <span class="badge" id="niche">Community</span>
+                        <span class="badge" id="language">English</span>
+                        <span id="premium-badge" style="display: none;"><span class="badge" style="background: rgba(255, 209, 102, 0.15); color: var(--gold); border-color: rgba(255, 209, 102, 0.3);">⭐ Premium</span></span>
+                    </div>
+
+                    <div class="stats">
+                        <div class="stat">
+                            <div class="stat-number" id="member-count">-</div>
+                            <div class="stat-label">Members</div>
+                        </div>
+                        <div class="stat">
+                            <div class="stat-number" id="weekly-joins">-</div>
+                            <div class="stat-label">Weekly Joins</div>
+                        </div>
+                        <div class="stat">
+                            <div class="stat-number" id="engagement">-</div>
+                            <div class="stat-label">Engagement</div>
+                        </div>
+                    </div>
+
+                    <a class="cta-button" id="join-button" href="#" target="_blank">
+                        → Join This Server
+                    </a>
+                </div>
+
+                <img id="server-icon" class="server-icon" src="" alt="Server Icon">
+            </div>
+
+            <div class="info-section">
+                <h2>About This Server</h2>
+                <p id="full-description">Server description will appear here.</p>
+            </div>
+
+            <div class="info-section">
+                <h2>What You'll Find</h2>
+                <div class="features" id="features">
+                    <div class="feature-card">
+                        <div class="feature-icon">🤝</div>
+                        <div class="feature-title">Active Community</div>
+                        <div class="feature-desc">Connect with likeminded members</div>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon">🎯</div>
+                        <div class="feature-title">Organized</div>
+                        <div class="feature-desc">Well-structured channels and roles</div>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon">🚀</div>
+                        <div class="feature-title">Growing</div>
+                        <div class="feature-desc">Part of the Nebula network</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <p>Nebula Network — Build. Connect. Grow. | <a href="https://serverbuilders.gg" style="color: var(--blue); text-decoration: none;">Powered by Server Builders</a></p>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script>
+        const SUPABASE_URL = 'YOUR_SUPABASE_URL';
+        const SUPABASE_KEY = 'YOUR_SUPABASE_ANON_KEY';
+        
+        async function loadServerPage() {
+            // Get the slug from URL
+            const params = new URLSearchParams(window.location.search);
+            const slug = params.get('slug') || window.location.pathname.split('/').pop();
+
+            if (!slug) {
+                document.getElementById('loading').innerHTML = '<p>❌ Server not found. Invalid URL.</p>';
+                document.getElementById('loading').style.display = 'block';
+                return;
+            }
+
+            try {
+                const supabase = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+
+                // Fetch server showcase
+                const { data: showcase, error: showcaseErr } = await supabase
+                    .from('server_showcase')
+                    .select('*, servers!server_id(*), stats!server_id(*)')
+                    .eq('slug', slug)
+                    .single();
+
+                if (showcaseErr || !showcase) {
+                    throw new Error('Server not found');
+                }
+
+                const server = showcase.servers;
+                const stats = showcase.stats || [];
+                const weeklyJoins = stats.reduce((sum, s) => sum + (s.joins || 0), 0);
+
+                // Update SEO metadata
+                const title = showcase.seo_title || `${server.name} — Nebula Network`;
+                const description = showcase.seo_description || server.short_description;
+                
+                document.title = title;
+                document.getElementById('page-title').content = title;
+                document.getElementById('page-description').content = description;
+                document.getElementById('og-title').content = title;
+                document.getElementById('og-description').content = description;
+                
+                if (showcase.og_image_url) {
+                    document.getElementById('og-image').setAttribute('content', showcase.og_image_url);
+                }
+
+                // Populate page
+                document.getElementById('server-name').textContent = server.name;
+                document.getElementById('server-description').textContent = server.short_description;
+                document.getElementById('full-description').textContent = server.description;
+                document.getElementById('member-count').textContent = (server.member_count || 0).toLocaleString();
+                document.getElementById('weekly-joins').textContent = weeklyJoins;
+                document.getElementById('niche').textContent = server.niche.charAt(0).toUpperCase() + server.niche.slice(1);
+                document.getElementById('language').textContent = server.language;
+                document.getElementById('server-icon').src = server.icon_url || '';
+                
+                // Join button
+                if (server.invite_link) {
+                    document.getElementById('join-button').href = server.invite_link;
+                    document.getElementById('join-button').textContent = '→ Join This Server';
+                }
+
+                // Show engagement score if available (mock for now)
+                document.getElementById('engagement').textContent = 'A';
+
+                // Hide loading, show content
+                document.getElementById('loading').style.display = 'none';
+                document.getElementById('content').style.display = 'block';
+
+            } catch (error) {
+                console.error('Error loading server:', error);
+                document.getElementById('loading').innerHTML = '<p>❌ Could not load server. Please try again.</p>';
+            }
+        }
+
+        // Load on page load
+        document.addEventListener('DOMContentLoaded', loadServerPage);
+    </script>
+</body>
+</html>

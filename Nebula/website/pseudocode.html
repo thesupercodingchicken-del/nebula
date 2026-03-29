@@ -1,0 +1,572 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>OCR Pseudocode Learner</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { background: #020617; color: #e2e8f0; font-family: 'Segoe UI', system-ui, sans-serif; height: 100vh; display: flex; flex-direction: column; overflow: hidden; }
+  #app { display: flex; height: 100vh; overflow: hidden; }
+
+  /* SIDEBAR */
+  #sidebar { width: 260px; min-width: 260px; background: #0f172a; border-right: 1px solid #1e293b; display: flex; flex-direction: column; overflow: hidden; transition: all 0.3s; }
+  #sidebar.closed { width: 0; min-width: 0; }
+  #sidebar-top { padding: 20px 16px 12px; border-bottom: 1px solid #1e293b; flex-shrink: 0; }
+  #sidebar-label { font-size: 11px; color: #64748b; letter-spacing: 1.5px; font-weight: 700; margin-bottom: 4px; }
+  #sidebar-title { font-size: 16px; font-weight: 800; color: #e2e8f0; }
+  #progress-box { margin-top: 12px; background: #1e293b; border-radius: 8px; padding: 8px 10px; }
+  #progress-label { display: flex; justify-content: space-between; margin-bottom: 5px; font-size: 11px; color: #94a3b8; }
+  #progress-count { color: #6366f1; font-weight: 700; }
+  #progress-track { background: #334155; border-radius: 4px; height: 6px; }
+  #progress-bar { background: linear-gradient(90deg, #6366f1, #8b5cf6); height: 100%; border-radius: 4px; width: 0%; transition: width 0.4s; }
+  #topic-list { padding: 8px; flex: 1; overflow-y: auto; }
+  .topic-header { padding: 8px 10px; border-radius: 8px; cursor: pointer; font-size: 12px; font-weight: 700; color: #64748b; display: flex; justify-content: space-between; align-items: center; border-left: 3px solid transparent; margin-bottom: 2px; transition: all 0.15s; }
+  .topic-header.active { color: var(--tc); background: var(--tbg); border-left-color: var(--tc); }
+  .lesson-item { padding: 6px 10px 6px 20px; font-size: 11.5px; color: #475569; border-radius: 6px; cursor: pointer; display: flex; align-items: center; gap: 6px; transition: all 0.15s; margin-bottom: 1px; }
+  .lesson-item.active { color: #e2e8f0; background: #1e293b; }
+  #sandbox-btn { margin: 12px; background: #1e293b; color: #94a3b8; border: 1px solid #334155; border-radius: 8px; padding: 8px; font-size: 12px; font-weight: 600; cursor: pointer; font-family: inherit; transition: all 0.2s; width: calc(100% - 24px); }
+  #sandbox-btn.active { background: #0ea5e922; color: #38bdf8; border-color: #0ea5e9; }
+
+  /* MAIN */
+  #main { flex: 1; display: flex; flex-direction: column; overflow: hidden; }
+  #header { background: #0f172a; border-bottom: 1px solid #1e293b; padding: 12px 20px; display: flex; align-items: center; gap: 12px; flex-shrink: 0; }
+  #toggle-btn { background: #1e293b; border: 1px solid #334155; color: #94a3b8; border-radius: 6px; padding: 6px 10px; cursor: pointer; font-size: 14px; font-family: inherit; }
+  #header-dot { width: 10px; height: 10px; border-radius: 50%; flex-shrink: 0; }
+  #header-topic { font-size: 12px; font-weight: 700; }
+  #header-sep { color: #64748b; margin: 0 4px; }
+  #header-lesson { font-size: 13px; color: #e2e8f0; }
+  #header-badge { margin-left: auto; padding: 3px 10px; border-radius: 20px; font-size: 11px; font-weight: 600; }
+  #content { flex: 1; overflow-y: auto; padding: 24px; }
+
+  /* LESSON */
+  #lesson-wrap { max-width: 800px; }
+  #lesson-title { font-size: 22px; font-weight: 800; color: #f1f5f9; margin-bottom: 8px; }
+  #lesson-bar { height: 3px; width: 40px; border-radius: 2px; margin-bottom: 20px; }
+  .section-label { font-size: 11px; font-weight: 700; letter-spacing: 1px; color: #64748b; margin-bottom: 8px; }
+  #theory-box { background: #0f172a; border: 1px solid #1e293b; border-radius: 12px; padding: 18px 20px; margin-bottom: 20px; }
+  #theory-label { font-size: 11px; font-weight: 700; letter-spacing: 1px; margin-bottom: 8px; }
+  #theory-text { color: #cbd5e1; line-height: 1.7; font-size: 14px; }
+  .code-block { background: #0f172a; border-radius: 10px; padding: 16px 20px; font-family: 'Fira Code','Courier New',monospace; font-size: 13px; line-height: 1.7; overflow-x: auto; border: 1px solid #1e293b; margin-bottom: 12px; }
+  .code-line { display: flex; }
+  .line-num { color: #334155; margin-right: 16px; min-width: 20px; text-align: right; user-select: none; font-size: 11px; padding-top: 1px; flex-shrink: 0; }
+  .line-content { white-space: pre; }
+  .example-label { font-size: 12px; color: #94a3b8; margin-bottom: 5px; font-weight: 600; }
+  #examples-wrap { margin-bottom: 20px; }
+
+  /* QUIZ */
+  #quiz-box { background: #1e1b4b; border-radius: 12px; padding: 20px; border: 1px solid #3730a3; }
+  #quiz-tag { color: #a5b4fc; font-weight: 700; font-size: 12px; letter-spacing: 1px; margin-bottom: 8px; }
+  #quiz-question { color: #e2e8f0; font-size: 15px; margin-bottom: 16px; font-weight: 500; }
+  #quiz-options { display: flex; flex-direction: column; gap: 8px; }
+  .quiz-opt { background: #0f172a; border: 2px solid #334155; border-radius: 8px; padding: 10px 14px; color: #cbd5e1; text-align: left; cursor: pointer; font-size: 13px; font-family: inherit; transition: all 0.2s; }
+  .quiz-opt:hover:not(:disabled) { border-color: #6366f1; background: #1e1b4b; }
+  .quiz-opt.selected { background: #312e81; border-color: #6366f1; color: #e0e7ff; }
+  .quiz-opt.correct { background: #14532d; border-color: #22c55e; color: #86efac; }
+  .quiz-opt.wrong { background: #450a0a; border-color: #ef4444; color: #fca5a5; }
+  #check-btn { margin-top: 14px; background: #1e293b; color: #475569; border: none; border-radius: 8px; padding: 10px 24px; font-size: 13px; font-weight: 700; cursor: default; font-family: inherit; transition: all 0.2s; }
+  #check-btn.ready { background: #6366f1; color: white; cursor: pointer; }
+  #quiz-feedback { margin-top: 14px; border-radius: 8px; padding: 10px 14px; font-size: 13px; display: none; }
+  #quiz-feedback.correct { background: #14532d; color: #86efac; display: block; }
+  #quiz-feedback.wrong { background: #450a0a; color: #fca5a5; display: block; }
+
+  /* COMPLETE BANNER */
+  #complete-banner { background: #052e16; border: 1px solid #15803d; border-radius: 12px; padding: 16px 20px; display: none; align-items: center; gap: 12px; }
+  #complete-banner.show { display: flex; }
+  #complete-msg { color: #86efac; font-weight: 700; margin-bottom: 2px; }
+  #complete-sub { color: #4ade80; font-size: 12px; }
+  #next-btn { margin-left: auto; background: #15803d; color: white; border: none; border-radius: 8px; padding: 10px 20px; font-size: 13px; font-weight: 700; cursor: pointer; font-family: inherit; white-space: nowrap; }
+
+  /* SANDBOX */
+  #sandbox-wrap { display: none; }
+  #sandbox-wrap.show { display: block; }
+  #sandbox-title { font-size: 18px; color: #38bdf8; margin-bottom: 6px; }
+  #sandbox-desc { color: #64748b; font-size: 13px; margin-bottom: 16px; }
+  #sandbox-editor { width: 100%; min-height: 400px; background: #0f172a; color: #e2e8f0; border: 1px solid #334155; border-radius: 10px; padding: 16px; font-family: 'Fira Code','Courier New',monospace; font-size: 13px; line-height: 1.7; resize: vertical; outline: none; }
+  #ref-box { margin-top: 16px; background: #0f172a; border-radius: 10px; border: 1px solid #1e293b; padding: 16px; }
+  #ref-label { font-size: 11px; color: #64748b; font-weight: 700; letter-spacing: 1px; margin-bottom: 10px; }
+  #ref-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 8px; }
+  .ref-item { background: #1e293b; border-radius: 6px; padding: 8px 10px; }
+  .ref-name { color: #6366f1; font-size: 10px; font-weight: 700; margin-bottom: 2px; }
+  .ref-code { color: #7dd3fc; font-size: 11px; font-family: 'Fira Code',monospace; }
+
+  /* SYNTAX COLOURS */
+  .kw { color: #7dd3fc; font-weight: 600; }
+  .str { color: #86efac; }
+  .num { color: #fbbf24; }
+  .cmt { color: #64748b; }
+  .arr { color: #f472b6; }
+  .bool { color: #f0abfc; }
+</style>
+</head>
+<body>
+<div id="app">
+  <div id="sidebar">
+    <div id="sidebar-top">
+      <div id="sidebar-label">OCR A-LEVEL CS</div>
+      <div id="sidebar-title">Pseudocode Learner</div>
+      <div id="progress-box">
+        <div id="progress-label"><span>Progress</span><span id="progress-count">0/0</span></div>
+        <div id="progress-track"><div id="progress-bar"></div></div>
+      </div>
+    </div>
+    <div id="topic-list"></div>
+    <button id="sandbox-btn" onclick="toggleSandbox()">🖊️ Pseudocode Sandbox</button>
+  </div>
+
+  <div id="main">
+    <div id="header">
+      <button id="toggle-btn" onclick="toggleSidebar()">◀</button>
+      <div id="header-dot"></div>
+      <div id="header-topic"></div>
+      <span id="header-sep">›</span>
+      <div id="header-lesson"></div>
+      <div id="header-badge"></div>
+    </div>
+    <div id="content">
+      <div id="learn-wrap">
+        <div id="lesson-wrap">
+          <div id="lesson-title"></div>
+          <div id="lesson-bar"></div>
+          <div id="theory-box">
+            <div id="theory-label">THEORY</div>
+            <div id="theory-text"></div>
+          </div>
+          <div class="section-label">SYNTAX</div>
+          <div id="syntax-block" class="code-block"></div>
+          <div id="examples-wrap"></div>
+          <div id="quiz-box">
+            <div id="quiz-tag">QUICK QUIZ</div>
+            <div id="quiz-question"></div>
+            <div id="quiz-options"></div>
+            <button id="check-btn" onclick="checkAnswer()">Check Answer</button>
+            <div id="quiz-feedback"></div>
+          </div>
+          <div id="complete-banner">
+            <span id="complete-icon" style="font-size:24px"></span>
+            <div><div id="complete-msg"></div><div id="complete-sub">Ready for the next lesson?</div></div>
+            <button id="next-btn" onclick="nextLesson()">Next Lesson →</button>
+          </div>
+        </div>
+      </div>
+      <div id="sandbox-wrap">
+        <h2 id="sandbox-title">Pseudocode Sandbox</h2>
+        <p id="sandbox-desc">Practice writing OCR pseudocode freely. Refer to lessons for correct syntax.</p>
+        <textarea id="sandbox-editor" spellcheck="false">// Type your OCR pseudocode here
+x ← 10
+y ← 20
+print(x + y)</textarea>
+        <div id="ref-box">
+          <div id="ref-label">OCR QUICK REFERENCE</div>
+          <div id="ref-grid"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+const TOPICS = {
+  "Variables & Assignment": {
+    color: "#6366f1",
+    lessons: [
+      {
+        title: "Declaring Variables",
+        theory: "In OCR pseudocode, you declare variables using assignment. There is no explicit 'declare' keyword — just assign a value directly.",
+        syntax: "variableName ← value",
+        examples: [
+          { code: "age ← 17\nname ← \"Alice\"\nisActive ← true", label: "Basic assignment" },
+          { code: "counter ← 0\nscore ← 100\npi ← 3.14159", label: "Different data types" }
+        ],
+        quiz: { question: "What operator is used for assignment in OCR pseudocode?", options: ["=","←",":=","=="], answer: 1, explanation: "OCR uses the left-arrow ← for assignment. '=' is used for comparison." }
+      },
+      {
+        title: "Constants",
+        theory: "Constants are values that don't change during program execution. In OCR pseudocode, use the const keyword.",
+        syntax: "const NAME ← value",
+        examples: [
+          { code: "const MAX_SCORE ← 100\nconst PI ← 3.14159\nconst GREETING ← \"Hello\"", label: "Declaring constants" }
+        ],
+        quiz: { question: "Which is the correct way to declare a constant in OCR pseudocode?", options: ["MAX ← 100","const MAX ← 100","CONSTANT MAX = 100","define MAX as 100"], answer: 1, explanation: "OCR uses 'const variableName ← value' to declare constants." }
+      }
+    ]
+  },
+  "Input & Output": {
+    color: "#10b981",
+    lessons: [
+      {
+        title: "Print and Input",
+        theory: "Use print to display output to the user. Use input to get data from the user — it always returns a string.",
+        syntax: "print(value)\nvariable ← input(prompt)",
+        examples: [
+          { code: "print(\"Enter your name:\")\nname ← input(\"Name: \")\nprint(\"Hello \" + name)", label: "Basic I/O" },
+          { code: "print(\"Enter a number:\")\nnum ← int(input())\nprint(num * 2)", label: "Converting input to integer" }
+        ],
+        quiz: { question: "What does input() always return in OCR pseudocode?", options: ["Integer","Float","String","Boolean"], answer: 2, explanation: "input() always returns a string. You must convert it (e.g. int(input())) if you need a number." }
+      }
+    ]
+  },
+  "Selection (IF)": {
+    color: "#f59e0b",
+    lessons: [
+      {
+        title: "IF...THEN...ELSE",
+        theory: "Selection allows code to take different paths based on conditions. OCR uses IF, THEN, ELSE, ELSEIF and ENDIF.",
+        syntax: "IF condition THEN\n  // code\nELSEIF condition THEN\n  // code\nELSE\n  // code\nENDIF",
+        examples: [
+          { code: "IF age >= 18 THEN\n  print(\"Adult\")\nELSE\n  print(\"Minor\")\nENDIF", label: "Simple if-else" },
+          { code: "IF grade >= 90 THEN\n  print(\"A\")\nELSEIF grade >= 80 THEN\n  print(\"B\")\nELSEIF grade >= 70 THEN\n  print(\"C\")\nELSE\n  print(\"Fail\")\nENDIF", label: "Grade checker" }
+        ],
+        quiz: { question: "What keyword closes an IF block in OCR pseudocode?", options: ["END","ENDIF","END IF","FI"], answer: 1, explanation: "OCR uses ENDIF (one word, no space) to close IF blocks." }
+      },
+      {
+        title: "SWITCH / CASE",
+        theory: "SWITCH is useful when checking one variable against many possible values. Cleaner than many ELSEIF chains.",
+        syntax: "switch variable:\n  case value1:\n    // code\n  case value2:\n    // code\n  default:\n    // code",
+        examples: [
+          { code: "switch day:\n  case 1:\n    print(\"Monday\")\n  case 2:\n    print(\"Tuesday\")\n  default:\n    print(\"Other day\")", label: "Day of week" }
+        ],
+        quiz: { question: "In OCR pseudocode, what keyword handles the 'otherwise' case in a switch?", options: ["else","otherwise","default","other"], answer: 2, explanation: "OCR uses 'default:' to handle the fallback case in a switch statement." }
+      }
+    ]
+  },
+  "Iteration (Loops)": {
+    color: "#ec4899",
+    lessons: [
+      {
+        title: "FOR Loop",
+        theory: "FOR loops repeat a fixed number of times. Use when you know how many iterations are needed.",
+        syntax: "for i ← start to end\n  // code\nnext i",
+        examples: [
+          { code: "for i ← 1 to 5\n  print(i)\nnext i", label: "Count 1 to 5" },
+          { code: "total ← 0\nfor i ← 1 to 10\n  total ← total + i\nnext i\nprint(total)", label: "Sum 1 to 10" },
+          { code: "for i ← 0 to 9\n  print(myArray[i])\nnext i", label: "Loop through array" }
+        ],
+        quiz: { question: "What keyword ends a FOR loop in OCR pseudocode?", options: ["ENDFOR","next i","END LOOP","LOOP END"], answer: 1, explanation: "OCR uses 'next variableName' (e.g. 'next i') to close a FOR loop." }
+      },
+      {
+        title: "WHILE Loop",
+        theory: "WHILE loops repeat while a condition is true. The condition is checked BEFORE each iteration.",
+        syntax: "while condition\n  // code\nendwhile",
+        examples: [
+          { code: "count ← 1\nwhile count <= 5\n  print(count)\n  count ← count + 1\nendwhile", label: "Count while ≤ 5" },
+          { code: "password ← \"\"\nwhile password != \"secret\"\n  password ← input(\"Enter password: \")\nendwhile\nprint(\"Access granted\")", label: "Password checker" }
+        ],
+        quiz: { question: "When is the condition checked in a WHILE loop?", options: ["After each iteration","Before each iteration","Only once at start","Only once at end"], answer: 1, explanation: "WHILE checks the condition BEFORE each iteration. If false at the start, the loop body never executes." }
+      },
+      {
+        title: "DO...UNTIL Loop",
+        theory: "DO...UNTIL executes the body first, THEN checks the condition. Guarantees at least one execution.",
+        syntax: "do\n  // code\nuntil condition",
+        examples: [
+          { code: "do\n  num ← int(input(\"Enter positive number: \"))\nuntil num > 0\nprint(\"You entered: \" + num)", label: "Validate positive input" }
+        ],
+        quiz: { question: "How is DO...UNTIL different from WHILE?", options: ["DO...UNTIL is faster","DO...UNTIL always runs at least once","WHILE always runs at least once","They are identical"], answer: 1, explanation: "DO...UNTIL checks the condition AFTER the body, so it always executes at least once." }
+      }
+    ]
+  },
+  "Arrays": {
+    color: "#8b5cf6",
+    lessons: [
+      {
+        title: "1D Arrays",
+        theory: "Arrays store multiple values of the same type. OCR arrays are zero-indexed by default.",
+        syntax: "array name[size]\nname[0] ← value",
+        examples: [
+          { code: "array scores[5]\nscores[0] ← 85\nscores[1] ← 92\nscores[2] ← 78\nprint(scores[1])  // outputs 92", label: "Declare and access" },
+          { code: "array names[3] ← [\"Alice\", \"Bob\", \"Carol\"]\nfor i ← 0 to 2\n  print(names[i])\nnext i", label: "Array with loop" }
+        ],
+        quiz: { question: "What is the index of the FIRST element in an OCR pseudocode array?", options: ["1","0","-1","It varies"], answer: 1, explanation: "OCR arrays are zero-indexed, so the first element is at index 0." }
+      },
+      {
+        title: "2D Arrays",
+        theory: "2D arrays store data in a grid (rows and columns). Access using two indices.",
+        syntax: "array name[rows][cols]\nname[row][col] ← value",
+        examples: [
+          { code: "array grid[3][3]\ngrid[0][0] ← \"X\"\ngrid[1][1] ← \"O\"\nprint(grid[0][0])  // outputs X", label: "Noughts & crosses grid" },
+          { code: "array marks[3][4]\nfor row ← 0 to 2\n  for col ← 0 to 3\n    marks[row][col] ← 0\n  next col\nnext row", label: "Initialise 2D array" }
+        ],
+        quiz: { question: "How do you access the element in row 2, column 3 of array 'data'?", options: ["data[2,3]","data(2)(3)","data[2][3]","data[3][2]"], answer: 2, explanation: "OCR uses data[row][col] notation. Row 2, column 3 = data[2][3]." }
+      }
+    ]
+  },
+  "Procedures & Functions": {
+    color: "#0ea5e9",
+    lessons: [
+      {
+        title: "Procedures",
+        theory: "Procedures are named blocks of code that perform a task. They do NOT return a value. Use 'procedure' and 'endprocedure'.",
+        syntax: "procedure name(parameters)\n  // code\nendprocedure\n\ncall name(arguments)",
+        examples: [
+          { code: "procedure greet(name)\n  print(\"Hello, \" + name + \"!\")\nendprocedure\n\ncall greet(\"Alice\")\ncall greet(\"Bob\")", label: "Simple procedure" },
+          { code: "procedure drawLine(length, char)\n  line ← \"\"\n  for i ← 1 to length\n    line ← line + char\n  next i\n  print(line)\nendprocedure\n\ncall drawLine(10, \"*\")", label: "Procedure with params" }
+        ],
+        quiz: { question: "What keyword is used to CALL a procedure in OCR pseudocode?", options: ["run","execute","call","invoke"], answer: 2, explanation: "OCR uses 'call procedureName(args)' to invoke a procedure." }
+      },
+      {
+        title: "Functions",
+        theory: "Functions are like procedures but they RETURN a value. Use 'function', 'return', and 'endfunction'.",
+        syntax: "function name(parameters)\n  // code\n  return value\nendfunction\n\nresult ← name(arguments)",
+        examples: [
+          { code: "function square(num)\n  return num * num\nendfunction\n\nresult ← square(5)\nprint(result)  // outputs 25", label: "Square function" },
+          { code: "function max(a, b)\n  if a > b then\n    return a\n  else\n    return b\n  endif\nendfunction\n\nprint(max(7, 3))  // outputs 7", label: "Maximum of two numbers" }
+        ],
+        quiz: { question: "What is the key difference between a procedure and a function?", options: ["Functions use different syntax","Functions return a value; procedures do not","Procedures return a value; functions do not","There is no difference"], answer: 1, explanation: "Functions return a value using 'return'. Procedures perform actions but don't return anything." }
+      }
+    ]
+  },
+  "String Handling": {
+    color: "#f97316",
+    lessons: [
+      {
+        title: "String Operations",
+        theory: "OCR pseudocode has built-in string functions you must know for the exam.",
+        syntax: "str.length\nstr.substring(start, length)\nstr.upper\nstr.lower",
+        examples: [
+          { code: "name ← \"Hello World\"\nprint(name.length)    // 11\nprint(name.upper)     // HELLO WORLD\nprint(name.lower)     // hello world", label: "String properties" },
+          { code: "word ← \"Computer\"\nprint(word.substring(0, 4))  // Comp\nprint(word.substring(4, 4))  // uter", label: "Substring" },
+          { code: "// String to int / float conversion\nnum ← int(\"42\")     // 42\nval ← float(\"3.14\") // 3.14\ntxt ← str(100)      // \"100\"", label: "Type conversion" }
+        ],
+        quiz: { question: "What does 'Computer'.substring(0, 4) return?", options: ["Comp","ompu","Compu","Computer"], answer: 0, explanation: "substring(start, length) — starts at index 0, takes 4 characters → 'Comp'." }
+      }
+    ]
+  },
+  "File Handling": {
+    color: "#14b8a6",
+    lessons: [
+      {
+        title: "Reading & Writing Files",
+        theory: "File handling lets programs store and retrieve data. OCR pseudocode uses open, read, write, and close.",
+        syntax: "open(\"filename\", \"r\")\nreadLine(\"filename\")\nwriteLine(\"filename\", data)\nclose(\"filename\")",
+        examples: [
+          { code: "open(\"data.txt\", \"r\")\nwhile NOT endOfFile(\"data.txt\")\n  line ← readLine(\"data.txt\")\n  print(line)\nendwhile\nclose(\"data.txt\")", label: "Read all lines from file" },
+          { code: "open(\"output.txt\", \"w\")\nwriteLine(\"output.txt\", \"Hello World\")\nwriteLine(\"output.txt\", \"Line 2\")\nclose(\"output.txt\")", label: "Write to file" }
+        ],
+        quiz: { question: "What mode opens a file for reading in OCR pseudocode?", options: ["\"read\"","\"r\"","\"input\"","\"open\""], answer: 1, explanation: "Use open(\"filename\", \"r\") to open for reading, and \"w\" for writing." }
+      }
+    ]
+  }
+};
+
+const REFS = [
+  ["Assignment","x ← value"],["Output","print(\"text\")"],["Input","x ← input()"],
+  ["IF block","IF cond THEN...ENDIF"],["FOR loop","for i ← 0 to n ... next i"],
+  ["WHILE","while cond ... endwhile"],["DO UNTIL","do ... until cond"],
+  ["Procedure","procedure name() ... endprocedure"],["Function","function name() ... return val"],
+  ["Array","array name[size]"],["String len","str.length"],["Substring","str.substring(start, len)"]
+];
+
+const ALL_TOPICS = Object.keys(TOPICS);
+let currentTopic = ALL_TOPICS[0];
+let currentLesson = 0;
+let completed = {};
+let sidebarOpen = true;
+let inSandbox = false;
+let selectedOption = null;
+let quizSubmitted = false;
+
+function totalLessons() { return ALL_TOPICS.reduce((a,t) => a + TOPICS[t].lessons.length, 0); }
+function completedCount() { return Object.keys(completed).length; }
+function isCompleted(t, l) { return completed[t+'-'+l]; }
+
+function highlight(code) {
+  const kws = ['if','else','elseif','endif','for','next','while','endwhile','do','until','switch','case','default','procedure','endprocedure','function','endfunction','return','call','then','to','print','input','open','close','writeLine','readLine','endOfFile','array','const','NOT','AND','OR'];
+  return code
+    .replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')
+    .replace(/(\/\/.*$)/gm, '<span class="cmt">$1</span>')
+    .replace(/"([^"]*)"/g, '<span class="str">"$1"</span>')
+    .replace(new RegExp('\\b('+kws.join('|')+')\\b','gi'), '<span class="kw">$1</span>')
+    .replace(/\b(true|false|null)\b/gi, '<span class="bool">$1</span>')
+    .replace(/\b(\d+\.?\d*)\b/g, '<span class="num">$1</span>')
+    .replace(/←/g, '<span class="arr">←</span>');
+}
+
+function renderCode(code) {
+  return code.split('\n').map((line, i) => {
+    const indent = line.match(/^(\s*)/)[0].length;
+    const trimmed = line.trim();
+    return `<div class="code-line"><span class="line-num">${i+1}</span><span class="line-content" style="padding-left:${indent*8}px">${highlight(trimmed)}</span></div>`;
+  }).join('');
+}
+
+function buildSidebar() {
+  const list = document.getElementById('topic-list');
+  list.innerHTML = '';
+  ALL_TOPICS.forEach(topicName => {
+    const t = TOPICS[topicName];
+    const isActive = topicName === currentTopic;
+    const allDone = t.lessons.every((_,i) => isCompleted(topicName, i));
+    const div = document.createElement('div');
+    div.style.marginBottom = '4px';
+    const header = document.createElement('div');
+    header.className = 'topic-header' + (isActive ? ' active' : '');
+    header.style.setProperty('--tc', t.color);
+    header.style.setProperty('--tbg', t.color + '22');
+    if (!isActive) header.style.color = '#64748b';
+    else header.style.color = t.color;
+    header.innerHTML = `<span>${topicName}</span>${allDone ? '<span style="color:#22c55e">✓</span>' : ''}`;
+    header.onclick = () => goToLesson(topicName, 0);
+    div.appendChild(header);
+    t.lessons.forEach((les, li) => {
+      const done = isCompleted(topicName, li);
+      const lesActive = isActive && currentLesson === li;
+      const item = document.createElement('div');
+      item.className = 'lesson-item' + (lesActive ? ' active' : '');
+      item.innerHTML = `<span style="font-size:10px">${done==='correct'?'✅':done==='wrong'?'❌':'○'}</span>${les.title}`;
+      item.onclick = () => goToLesson(topicName, li);
+      div.appendChild(item);
+    });
+    list.appendChild(div);
+  });
+  const count = completedCount();
+  const total = totalLessons();
+  document.getElementById('progress-count').textContent = count+'/'+total;
+  document.getElementById('progress-bar').style.width = Math.round(count/total*100)+'%';
+}
+
+function renderLesson() {
+  const t = TOPICS[currentTopic];
+  const les = t.lessons[currentLesson];
+  document.getElementById('lesson-title').textContent = les.title;
+  document.getElementById('lesson-bar').style.background = t.color;
+  document.getElementById('theory-label').style.color = t.color;
+  document.getElementById('theory-text').textContent = les.theory;
+  document.getElementById('syntax-block').innerHTML = renderCode(les.syntax);
+  const exWrap = document.getElementById('examples-wrap');
+  exWrap.innerHTML = '<div class="section-label">EXAMPLES</div>';
+  les.examples.forEach(ex => {
+    const lbl = document.createElement('div');
+    lbl.className = 'example-label';
+    lbl.innerHTML = `<span style="color:${t.color}">▸</span> ${ex.label}`;
+    exWrap.appendChild(lbl);
+    const cb = document.createElement('div');
+    cb.className = 'code-block';
+    cb.innerHTML = renderCode(ex.code);
+    exWrap.appendChild(cb);
+  });
+  document.getElementById('header-dot').style.background = t.color;
+  document.getElementById('header-topic').style.color = t.color;
+  document.getElementById('header-topic').textContent = currentTopic;
+  document.getElementById('header-lesson').textContent = les.title;
+  document.getElementById('header-badge').textContent = `Lesson ${currentLesson+1}/${t.lessons.length}`;
+  document.getElementById('header-badge').style.background = t.color+'22';
+  document.getElementById('header-badge').style.color = t.color;
+  document.getElementById('header-badge').style.border = `1px solid ${t.color}44`;
+  document.getElementById('header-badge').style.cssText += ';padding:3px 10px;border-radius:20px;font-size:11px;font-weight:600;margin-left:auto;';
+  renderQuiz(les.quiz);
+  document.getElementById('complete-banner').classList.remove('show');
+  document.getElementById('quiz-box').style.display = 'block';
+}
+
+function renderQuiz(quiz) {
+  selectedOption = null;
+  quizSubmitted = false;
+  document.getElementById('quiz-question').textContent = quiz.question;
+  const opts = document.getElementById('quiz-options');
+  opts.innerHTML = '';
+  quiz.options.forEach((opt, i) => {
+    const btn = document.createElement('button');
+    btn.className = 'quiz-opt';
+    btn.innerHTML = `<span style="opacity:0.6;margin-right:8px">${String.fromCharCode(65+i)}.</span>${opt}`;
+    btn.onclick = () => selectOption(i);
+    opts.appendChild(btn);
+  });
+  const cb = document.getElementById('check-btn');
+  cb.className = 'check-btn';
+  document.getElementById('quiz-feedback').className = 'quiz-feedback';
+  document.getElementById('quiz-feedback').style.display = 'none';
+}
+
+function selectOption(i) {
+  if (quizSubmitted) return;
+  selectedOption = i;
+  document.querySelectorAll('.quiz-opt').forEach((b,j) => {
+    b.className = 'quiz-opt' + (j===i ? ' selected' : '');
+  });
+  document.getElementById('check-btn').className = 'check-btn ready';
+}
+
+function checkAnswer() {
+  if (selectedOption === null || quizSubmitted) return;
+  quizSubmitted = true;
+  const quiz = TOPICS[currentTopic].lessons[currentLesson].quiz;
+  const correct = selectedOption === quiz.answer;
+  document.querySelectorAll('.quiz-opt').forEach((b,j) => {
+    if (j === quiz.answer) b.className = 'quiz-opt correct';
+    else if (j === selectedOption && !correct) b.className = 'quiz-opt wrong';
+    else b.className = 'quiz-opt';
+  });
+  const fb = document.getElementById('quiz-feedback');
+  fb.className = correct ? 'correct' : 'wrong';
+  fb.textContent = (correct ? '✓ Correct! ' : '✗ Not quite. ') + quiz.explanation;
+  fb.style.display = 'block';
+  const key = currentTopic+'-'+currentLesson;
+  completed[key] = correct ? 'correct' : 'wrong';
+  buildSidebar();
+  setTimeout(() => {
+    document.getElementById('quiz-box').style.display = 'none';
+    const banner = document.getElementById('complete-banner');
+    banner.classList.add('show');
+    document.getElementById('complete-icon').textContent = correct ? '🎉' : '📚';
+    document.getElementById('complete-msg').textContent = correct ? 'Lesson Complete!' : 'Lesson Done — Review and Try Again!';
+  }, 1800);
+}
+
+function nextLesson() {
+  const t = TOPICS[currentTopic];
+  if (currentLesson < t.lessons.length - 1) {
+    goToLesson(currentTopic, currentLesson + 1);
+  } else {
+    const idx = ALL_TOPICS.indexOf(currentTopic);
+    if (idx < ALL_TOPICS.length - 1) goToLesson(ALL_TOPICS[idx+1], 0);
+  }
+}
+
+function goToLesson(topic, lesson) {
+  currentTopic = topic;
+  currentLesson = lesson;
+  inSandbox = false;
+  document.getElementById('sandbox-wrap').classList.remove('show');
+  document.getElementById('learn-wrap').style.display = 'block';
+  document.getElementById('sandbox-btn').className = '';
+  document.getElementById('sandbox-btn').textContent = '🖊️ Pseudocode Sandbox';
+  buildSidebar();
+  renderLesson();
+}
+
+function toggleSandbox() {
+  inSandbox = !inSandbox;
+  document.getElementById('sandbox-wrap').classList.toggle('show', inSandbox);
+  document.getElementById('learn-wrap').style.display = inSandbox ? 'none' : 'block';
+  document.getElementById('sandbox-btn').className = inSandbox ? 'active' : '';
+  document.getElementById('sandbox-btn').textContent = inSandbox ? '📖 Back to Lessons' : '🖊️ Pseudocode Sandbox';
+  if (inSandbox) {
+    document.getElementById('header-topic').textContent = '';
+    document.getElementById('header-dot').style.background = 'transparent';
+    document.getElementById('header-sep').style.display = 'none';
+    document.getElementById('header-lesson').textContent = '🖊️ Pseudocode Sandbox';
+    document.getElementById('header-badge').textContent = '';
+  } else {
+    document.getElementById('header-sep').style.display = '';
+    renderLesson();
+  }
+}
+
+function toggleSidebar() {
+  sidebarOpen = !sidebarOpen;
+  document.getElementById('sidebar').classList.toggle('closed', !sidebarOpen);
+  document.getElementById('toggle-btn').textContent = sidebarOpen ? '◀' : '▶';
+}
+
+// Build ref grid
+const refGrid = document.getElementById('ref-grid');
+REFS.forEach(([name, code]) => {
+  refGrid.innerHTML += `<div class="ref-item"><div class="ref-name">${name}</div><div class="ref-code">${code}</div></div>`;
+});
+
+// Init
+buildSidebar();
+renderLesson();
+</script>
+</body>
+</html>
